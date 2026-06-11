@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIS Admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0f172a; --bg2: #1e293b; --bg3: #273348;
+    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+    --text: #f1f5f9; --text2: #94a3b8; --text3: #475569;
+    --accent: #3b82f6; --accent-bg: rgba(59,130,246,0.12); --accent-text: #93c5fd;
+    --success: #22c55e; --success-bg: rgba(34,197,94,0.12); --success-text: #86efac;
+    --danger: #ef4444; --danger-bg: rgba(239,68,68,0.12); --danger-text: #fca5a5;
+    --warn: #f59e0b; --warn-bg: rgba(245,158,11,0.12); --warn-text: #fcd34d;
+    --radius: 8px; --radius-lg: 12px; --sidebar-w: 200px;
+  }
+  html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+
+  /* ── Login ── */
+  #login-screen {
+    display: flex; align-items: center; justify-content: center;
+    height: 100vh; background: var(--bg);
+  }
+  .login-box {
+    width: 360px; background: var(--bg2); border: 1px solid var(--border2);
+    border-radius: var(--radius-lg); padding: 2.25rem 2rem;
+  }
+  .login-logo { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: 0.05em; margin-bottom: 4px; }
+  .login-sub { font-size: 12px; color: var(--text3); margin-bottom: 2rem; }
+  .login-field { margin-bottom: 1rem; }
+  .login-label { font-size: 11px; color: var(--text3); margin-bottom: 5px; display: block; }
+  .login-input {
+    width: 100%; background: var(--bg3); border: 1px solid var(--border2);
+    border-radius: var(--radius); color: var(--text); font-size: 13px;
+    padding: 9px 12px; font-family: inherit; transition: border-color 0.15s;
+  }
+  .login-input:focus { outline: none; border-color: var(--accent); }
+  .login-input.error { border-color: var(--danger); }
+  .login-error { font-size: 12px; color: var(--danger-text); margin-top: 10px; min-height: 18px; }
+  .login-btn {
+    width: 100%; margin-top: 1.25rem; padding: 10px; background: var(--accent);
+    border: none; border-radius: var(--radius); color: #fff; font-size: 14px;
+    font-weight: 500; cursor: pointer; font-family: inherit; transition: opacity 0.15s;
+  }
+  .login-btn:hover { opacity: 0.88; }
+  .login-hint { font-size: 11px; color: var(--text3); text-align: center; margin-top: 1.25rem; line-height: 1.6; }
+
+  /* ── Admin layout ── */
+  #admin-screen { display: none; height: 100vh; }
+  .layout { display: flex; height: 100vh; }
+  .sidebar { width: var(--sidebar-w); flex-shrink: 0; background: var(--bg2); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 1.5rem; height: 52px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+  .content { flex: 1; overflow-y: auto; padding: 1.5rem; }
+
+  .sidebar-logo { padding: 1.25rem 1rem; border-bottom: 1px solid var(--border); }
+  .sidebar-logo-title { font-size: 16px; font-weight: 600; color: var(--text); letter-spacing: 0.04em; }
+  .sidebar-logo-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .nav-group-label { font-size: 10px; color: var(--text3); letter-spacing: 0.1em; padding: 1rem 1rem 0.3rem; text-transform: uppercase; }
+  .nav-item { display: flex; align-items: center; gap: 9px; padding: 0.5rem 1rem; font-size: 13px; color: var(--text2); cursor: pointer; transition: background 0.1s, color 0.1s; user-select: none; }
+  .nav-item:hover { background: var(--bg3); color: var(--text); }
+  .nav-item.active { background: var(--accent-bg); color: var(--accent-text); font-weight: 500; }
+  .nav-item i { font-size: 16px; flex-shrink: 0; }
+  .nav-bottom { margin-top: auto; border-top: 1px solid var(--border); padding: 0.75rem 0; }
+
+  .page-title { font-size: 14px; font-weight: 500; color: var(--text); }
+  .topbar-right { display: flex; align-items: center; gap: 10px; }
+  .user-chip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 99px; background: var(--bg3); border: 1px solid var(--border); }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-bg); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--accent-text); flex-shrink: 0; }
+  .user-name { font-size: 12px; color: var(--text2); }
+  .role-pill { font-size: 10px; background: var(--success-bg); color: var(--success-text); padding: 2px 8px; border-radius: 99px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.25rem; }
+  .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.125rem; }
+  .stat-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
+  .stat-val { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1; }
+  .stat-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 1.25rem; overflow: hidden; }
+  .card-header { padding: 0.875rem 1.125rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .card-title { font-size: 13px; font-weight: 500; color: var(--text); }
+  .card-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
+  th { padding: 0.5rem 0.875rem; text-align: left; font-size: 11px; font-weight: 400; color: var(--text3); border-bottom: 1px solid var(--border); }
+  td { padding: 0.65rem 0.875rem; color: var(--text); border-bottom: 1px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--bg3); }
+  .cell-muted { color: var(--text2); font-size: 12px; }
+  .cell-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; }
+  .badge-blue { background: var(--accent-bg); color: var(--accent-text); }
+  .badge-green { background: var(--success-bg); color: var(--success-text); }
+  .badge-red { background: var(--danger-bg); color: var(--danger-text); }
+  .badge-yellow { background: var(--warn-bg); color: var(--warn-text); }
+  .badge-gray { background: rgba(255,255,255,0.06); color: var(--text2); }
+
+  .btn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 5px 12px; border-radius: var(--radius); border: 1px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; transition: background 0.1s, color 0.1s; font-family: inherit; white-space: nowrap; }
+  .btn:hover { background: var(--bg3); color: var(--text); }
+  .btn-primary { border-color: var(--accent); background: var(--accent-bg); color: var(--accent-text); }
+  .btn-primary:hover { background: rgba(59,130,246,0.2); }
+  .btn-danger { border-color: var(--danger); background: var(--danger-bg); color: var(--danger-text); }
+  .btn-danger:hover { background: rgba(239,68,68,0.2); }
+  .btn-sm { font-size: 11px; padding: 3px 9px; }
+
+  .filter-btn { font-size: 11px; padding: 3px 11px; border-radius: 99px; border: 1px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; transition: all 0.1s; font-family: inherit; }
+  .filter-btn:hover { background: var(--bg3); color: var(--text); }
+  .filter-btn.on { background: var(--accent-bg); color: var(--accent-text); border-color: var(--accent); font-weight: 500; }
+
+  .search-wrap { position: relative; }
+  .search-wrap i { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--text3); pointer-events: none; }
+  .search-input { background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--text); font-size: 12px; padding: 5px 10px 5px 30px; font-family: inherit; width: 180px; }
+  .search-input::placeholder { color: var(--text3); }
+  .search-input:focus { outline: none; border-color: var(--accent); }
+
+  .field { margin-bottom: 1rem; }
+  .field-label { font-size: 11px; color: var(--text3); margin-bottom: 5px; }
+  .field-input, .field-select, .field-textarea { background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--text); font-size: 13px; padding: 7px 10px; font-family: inherit; width: 100%; }
+  .field-input:focus, .field-select:focus, .field-textarea:focus { outline: none; border-color: var(--accent); }
+  .field-textarea { resize: vertical; min-height: 72px; }
+  .field-select option { background: var(--bg2); }
+
+  .editor-wrap { padding: 1.125rem; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+  .tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 1.125rem; }
+  .tab { font-size: 13px; padding: 0.65rem 1rem; color: var(--text2); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.1s; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent-text); border-bottom-color: var(--accent); font-weight: 500; }
+
+  .sec { display: none; }
+  .sec.active { display: block; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .empty { text-align: center; padding: 2.5rem; color: var(--text3); font-size: 13px; }
+
+  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; }
+  .overlay.show { display: flex; }
+  .dialog { background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius-lg); padding: 1.5rem; width: 340px; }
+  .dialog-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .dialog-body { font-size: 13px; color: var(--text2); margin-bottom: 1.25rem; line-height: 1.6; }
+  .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+  .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 13px; color: var(--text); z-index: 200; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(8px); transition: all 0.2s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast i { font-size: 16px; color: var(--success); }
+  .toast.error i { color: var(--danger); }
+</style>
+</head>
+<body>
+
+<!-- ── Login ── -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">UNIS</div>
+    <div class="login-sub">관리자 페이지</div>
+    <div class="login-field">
+      <label class="login-label">아이디</label>
+      <input class="login-input" id="login-id" type="text" placeholder="아이디 입력" autocomplete="username">
+    </div>
+    <div class="login-field">
+      <label class="login-label">비밀번호</label>
+      <input class="login-input" id="login-pw" type="password" placeholder="비밀번호 입력" autocomplete="current-password">
+    </div>
+    <div class="login-error" id="login-error"></div>
+    <button class="login-btn" onclick="tryLogin()">로그인</button>
+    <div class="login-hint">접근 권한이 필요하면 임원진에게 문의하세요</div>
+  </div>
+</div>
+
+<!-- ── Admin ── -->
+<div id="admin-screen">
+<div class="layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-title">UNIS</div>
+      <div class="sidebar-logo-sub">관리자 페이지</div>
+    </div>
+    <div class="nav-group-label">운영</div>
+    <div class="nav-item active" onclick="nav('applicants',this)"><i class="ti ti-users"></i> 지원자 관리</div>
+    <div class="nav-item" onclick="nav('members',this)"><i class="ti ti-id-badge"></i> 멤버 관리</div>
+    <div class="nav-group-label">콘텐츠</div>
+    <div class="nav-item" onclick="nav('content',this)"><i class="ti ti-file-text"></i> 페이지 편집</div>
+    <div class="nav-item" onclick="nav('faq',this)"><i class="ti ti-help"></i> FAQ 편집</div>
+    <div class="nav-item" onclick="nav('community',this)"><i class="ti ti-layout-list"></i> 게시글 관리</div>
+    <div class="nav-group-label">설정</div>
+    <div class="nav-item" onclick="nav('recruit',this)"><i class="ti ti-calendar"></i> 모집 설정</div>
+    <div class="nav-item" onclick="nav('admins',this)"><i class="ti ti-shield"></i> 관리자 설정</div>
+    <div class="nav-bottom">
+      <div class="nav-item" onclick="logout()"><i class="ti ti-logout"></i> 로그아웃</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="page-title" id="page-title">지원자 관리</div>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <div class="avatar" id="user-avatar">-</div>
+          <span class="user-name" id="user-name">-</span>
+        </div>
+        <span class="role-pill" id="user-role">-</span>
+      </div>
+    </div>
+    <div class="content">
+
+      <!-- 지원자 -->
+      <div id="sec-applicants" class="sec active">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">전체 지원</div><div class="stat-val" id="app-total">0</div><div class="stat-sub">이번 기수</div></div>
+          <div class="stat-card"><div class="stat-label">검토 중</div><div class="stat-val" id="app-new">0</div></div>
+          <div class="stat-card"><div class="stat-label">합격</div><div class="stat-val" id="app-pass">0</div></div>
+          <div class="stat-card"><div class="stat-label">불합격</div><div class="stat-val" id="app-fail">0</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">지원자 목록</div>
+            <div class="card-actions">
+              <div class="search-wrap"><i class="ti ti-search"></i><input class="search-input" placeholder="이름·학과 검색" oninput="renderApplicants()" id="app-search"></div>
+              <button class="filter-btn on" onclick="setAppFilter('all',this)">전체</button>
+              <button class="filter-btn" onclick="setAppFilter('new',this)">검토 중</button>
+              <button class="filter-btn" onclick="setAppFilter('pass',this)">합격</button>
+              <button class="filter-btn" onclick="setAppFilter('fail',this)">불합격</button>
+              <button class="filter-btn" onclick="setAppFilter('wait',this)">대기</button>
+            </div>
+          </div>
+          <table><colgroup><col style="width:11%"><col style="width:14%"><col style="width:11%"><col style="width:11%"><col style="width:10%"><col style="width:12%"><col style="width:31%"></colgroup>
+            <thead><tr><th>이름</th><th>학과</th><th>지원 파트</th><th>학번</th><th>상태</th><th>지원일</th><th>액션</th></tr></thead>
+            <tbody id="app-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 멤버 -->
+      <div id="sec-members" class="sec">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">전체 멤버</div><div class="stat-val" id="mem-total">0</div></div>
+          <div class="stat-card"><div class="stat-label">임원진</div><div class="stat-val" id="mem-exec">0</div></div>
+          <div class="stat-card"><div class="stat-label">파트장</div><div class="stat-val" id="mem-lead">0</div></div>
+          <div class="stat-card"><div class="stat-label">일반 멤버</div><div class="stat-val" id="mem-gen">0</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">멤버 목록</div>
+            <div class="card-actions">
+              <div class="search-wrap"><i class="ti ti-search"></i><input class="search-input" placeholder="이름 검색" oninput="renderMembers()" id="mem-search"></div>
+              <button class="btn btn-primary btn-sm" onclick="toast('준비 중인 기능입니다')"><i class="ti ti-plus"></i> 멤버 추가</button>
+            </div>
+          </div>
+          <table><colgroup><col style="width:13%"><col style="width:16%"><col style="width:12%"><col style="width:12%"><col style="width:10%"><col style="width:37%"></colgroup>
+            <thead><tr><th>이름</th><th>학과</th><th>파트</th><th>역할</th><th>기수</th><th>액션</th></tr></thead>
+            <tbody id="mem-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 페이지 편집 -->
+      <div id="sec-content" class="sec">
+        <div class="card">
+          <div class="tabs">
+            <div class="tab active" onclick="switchTab('hero',this)">히어로</div>
+            <div class="tab" onclick="switchTab('about',this)">소개</div>
+            <div class="tab" onclick="switchTab('values',this)">가치</div>
+            <div class="tab" onclick="switchTab('experience',this)">경험</div>
+          </div>
+          <div class="editor-wrap tab-content active" id="ct-hero">
+            <div class="field"><div class="field-label">메인 제목</div><input class="field-input" value="창업의 시작, UNIS와 함께"></div>
+            <div class="field"><div class="field-label">서브 문구</div><input class="field-input" value="아이디어를 실제 창업으로 연결하는 커뮤니티"></div>
+            <div class="field"><div class="field-label">CTA 버튼 텍스트</div><input class="field-input" value="지원하기" style="width:200px"></div>
+            <button class="btn btn-primary" onclick="toast('히어로 섹션이 저장되었습니다')"><i class="ti ti-check"></i> 저장</button>
+          </div>
+          <div class="editor-wrap tab-content" id="ct-about">
+            <div class="field"><div class="field-label">섹션 레이블</div><input class="field-input" value="About UNIS" style="width:200px"></div>
+            <div class="field"><div class="field-label">제목</div><input class="field-input" value="우리는 창업을 함께 꿈꿉니다"></div>
+            <div class="field"><div class="field-label">본문</div><textarea class="field-textarea">UNIS는 창업에 관심 있는 다양한 전공의 학생들이 모여 함께 성장하는 커뮤니티입니다.</textarea></div>
+            <button class="btn btn-primary" onclick="toast('소개 섹션이 저장되었습니다')"><i class="ti ti-check"></i> 저장</button>
+          </div>
+          <div class="editor-wrap tab-content" id="ct-values">
+            <div class="two-col" style="margin-bottom:1rem">
+              <div>
+                <div class="field"><div class="field-label">가치 1 제목</div><input class="field-input" value="UNIque (독보성)"></div>
+                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" style="min-height:60px">이론에서 실제 창업으로 이어지는 경험을 제공합니다.</textarea></div>
+              </div>
+              <div>
+                <div class="field"><div class="field-label">가치 2 제목</div><input class="field-input" value="UNIson (협력)"></div>
+                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" style="min-height:60px">함께 고민하고 협업하는 과정 속에서 성장합니다.</textarea></div>
+              </div>
+            </div>
+            <div class="field"><div class="field-label">가치 3 제목</div><input class="field-input" value="Start Small, Think Big" style="width:300px"></div>
+            <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" style="min-height:60px">작은 아이디어에서 출발해 실제 성과와 수익을 창출합니다.</textarea></div>
+            <button class="btn btn-primary" onclick="toast('가치 섹션이 저장되었습니다')"><i class="ti ti-check"></i> 저장</button>
+          </div>
+          <div class="editor-wrap tab-content" id="ct-experience">
+            <div class="field"><div class="field-label">섹션 레이블</div><input class="field-input" value="EXPERIENCE" style="width:200px"></div>
+            <div class="field"><div class="field-label">제목</div><input class="field-input" value="한 기수의 모든 것"></div>
+            <div class="three-col" style="margin-bottom:1rem">
+              <div>
+                <div class="field"><div class="field-label">항목 1 제목</div><input class="field-input" value="정규 세션"></div>
+                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" style="min-height:60px">창업과 비즈니스에 대한 이론을 넘어 실제 프로젝트를 수행합니다.</textarea></div>
+              </div>
+              <div>
+                <div class="field"><div class="field-label">항목 2 제목</div><input class="field-input" value="네트워킹"></div>
+                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" style="min-height:60px">학회원, 창업가, 투자자 등 다양한 사람들과 인사이트를 넓힙니다.</textarea></div>
+              </div>
+              <div>
+                <div class="field"><div class="field-label">항목 3 제목</div><input class="field-input" value="직무 스터디"></div>
+                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" style="min-height:60px">기획, 디자인, 개발 분야별 스터디로 직무 역량을 강화합니다.</textarea></div>
+              </div>
+            </div>
+            <button class="btn btn-primary" onclick="toast('경험 섹션이 저장되었습니다')"><i class="ti ti-check"></i> 저장</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div id="sec-faq" class="sec">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">FAQ 목록</div>
+            <button class="btn btn-primary btn-sm" onclick="toast('준비 중인 기능입니다')"><i class="ti ti-plus"></i> 항목 추가</button>
+          </div>
+          <table><colgroup><col style="width:35%"><col style="width:45%"><col style="width:20%"></colgroup>
+            <thead><tr><th>질문</th><th>답변</th><th>액션</th></tr></thead>
+            <tbody id="faq-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 게시글 -->
+      <div id="sec-community" class="sec">
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-label">전체 게시글</div><div class="stat-val" id="post-total">0</div></div>
+          <div class="stat-card"><div class="stat-label">창업 정보</div><div class="stat-val" id="post-info">0</div></div>
+          <div class="stat-card"><div class="stat-label">팀원 구인</div><div class="stat-val" id="post-team">0</div></div>
+          <div class="stat-card"><div class="stat-label">이번 주 신규</div><div class="stat-val" id="post-week">0</div></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">게시글 목록</div>
+            <div class="card-actions">
+              <div class="search-wrap"><i class="ti ti-search"></i><input class="search-input" placeholder="작성자·내용 검색" oninput="renderPosts()" id="post-search"></div>
+              <button class="filter-btn on" onclick="setPostFilter('all',this)">전체</button>
+              <button class="filter-btn" onclick="setPostFilter('창업정보',this)">창업정보</button>
+              <button class="filter-btn" onclick="setPostFilter('팀원구인',this)">팀원구인</button>
+            </div>
+          </div>
+          <table><colgroup><col style="width:11%"><col style="width:11%"><col style="width:40%"><col style="width:12%"><col style="width:9%"><col style="width:17%"></colgroup>
+            <thead><tr><th>게시판</th><th>작성자</th><th>내용</th><th>작성일</th><th>조회</th><th>액션</th></tr></thead>
+            <tbody id="post-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 모집 설정 -->
+      <div id="sec-recruit" class="sec">
+        <div class="card">
+          <div class="card-header"><div class="card-title">모집 설정</div></div>
+          <div class="editor-wrap">
+            <div class="two-col">
+              <div class="field"><div class="field-label">기수</div><input class="field-input" value="4기"></div>
+              <div class="field"><div class="field-label">모집 상태</div><select class="field-select"><option>모집 중</option><option>모집 마감</option><option>준비 중</option></select></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><div class="field-label">지원 시작일</div><input class="field-input" type="date" value="2025-03-01"></div>
+              <div class="field"><div class="field-label">지원 마감일</div><input class="field-input" type="date" value="2025-03-15"></div>
+            </div>
+            <div class="two-col">
+              <div class="field"><div class="field-label">모집 인원</div><input class="field-input" value="20" type="number" style="width:120px"></div>
+              <div class="field"><div class="field-label">활동 요일·시간</div><input class="field-input" value="매주 수요일 오후 7시~9시"></div>
+            </div>
+            <button class="btn btn-primary" onclick="toast('모집 설정이 저장되었습니다')"><i class="ti ti-check"></i> 저장</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 관리자 설정 -->
+      <div id="sec-admins" class="sec">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">관리자 계정 목록</div>
+            <button class="btn btn-primary btn-sm" onclick="toast('준비 중인 기능입니다')"><i class="ti ti-plus"></i> 계정 추가</button>
+          </div>
+          <table><colgroup><col style="width:16%"><col style="width:20%"><col style="width:18%"><col style="width:18%"><col style="width:28%"></colgroup>
+            <thead><tr><th>이름</th><th>아이디</th><th>권한</th><th>마지막 접속</th><th>액션</th></tr></thead>
+            <tbody id="admin-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- Confirm dialog -->
+<div class="overlay" id="confirm-dialog">
+  <div class="dialog">
+    <div class="dialog-title">삭제 확인</div>
+    <div class="dialog-body" id="dialog-body">정말 삭제하시겠습니까?</div>
+    <div class="dialog-actions">
+      <button class="btn" onclick="closeDialog()">취소</button>
+      <button class="btn btn-danger" id="dialog-confirm">삭제</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><i class="ti ti-check"></i><span id="toast-msg"></span></div>
+
+<script>
+// ── 계정 목록 (아이디 / 비밀번호 / 이름 / 권한) ──
+// 실제 배포 전 여기서 계정을 수정하세요
+const ACCOUNTS = [
+  { id: 'admin',   pw: 'unis2025!',  name: '김민준', role: '임원진' },
+  { id: 'leader1', pw: 'unis1234',   name: '이서연', role: '파트장' },
+  { id: 'leader2', pw: 'unis1234',   name: '박지호', role: '파트장' },
+];
+
+// ── Login ──
+let currentUser = null;
+
+function tryLogin() {
+  const id = document.getElementById('login-id').value.trim();
+  const pw = document.getElementById('login-pw').value;
+  const errEl = document.getElementById('login-error');
+  const user = ACCOUNTS.find(a => a.id === id && a.pw === pw);
+  if (!user) {
+    errEl.textContent = '아이디 또는 비밀번호가 올바르지 않습니다';
+    document.getElementById('login-id').classList.add('error');
+    document.getElementById('login-pw').classList.add('error');
+    return;
+  }
+  currentUser = user;
+  errEl.textContent = '';
+  document.getElementById('login-id').classList.remove('error');
+  document.getElementById('login-pw').classList.remove('error');
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('admin-screen').style.display = 'block';
+  document.getElementById('user-name').textContent = user.name;
+  document.getElementById('user-role').textContent = user.role;
+  document.getElementById('user-avatar').textContent = user.name.slice(0,1) + (user.name.slice(1,2) || '');
+  initData();
+}
+
+// Enter key on login
+['login-id','login-pw'].forEach(id => {
+  document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
+});
+
+function logout() {
+  currentUser = null;
+  document.getElementById('admin-screen').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('login-id').value = '';
+  document.getElementById('login-pw').value = '';
+  document.getElementById('login-error').textContent = '';
+}
+
+// ── Data ──
+let applicants, members, faqs, posts;
+
+function initData() {
+  applicants = [
+    {id:1,name:'홍길동',dept:'경영학과',part:'기획',sid:'20211234',status:'new',date:'2025.03.10'},
+    {id:2,name:'김지수',dept:'컴퓨터공학',part:'개발',sid:'20221045',status:'pass',date:'2025.03.09'},
+    {id:3,name:'이현우',dept:'산업디자인',part:'디자인',sid:'20201567',status:'wait',date:'2025.03.11'},
+    {id:4,name:'박소연',dept:'경제학과',part:'마케팅',sid:'20231089',status:'new',date:'2025.03.11'},
+    {id:5,name:'최준혁',dept:'기계공학',part:'개발',sid:'20211298',status:'fail',date:'2025.03.08'},
+    {id:6,name:'윤나영',dept:'심리학과',part:'기획',sid:'20221312',status:'pass',date:'2025.03.07'},
+    {id:7,name:'정하준',dept:'전자공학',part:'개발',sid:'20231456',status:'new',date:'2025.03.12'},
+  ];
+  members = [
+    {id:1,name:'김민준',dept:'경영학과',part:'기획',role:'임원진',gen:'3기'},
+    {id:2,name:'이서연',dept:'컴퓨터공학',part:'개발',role:'파트장',gen:'2기'},
+    {id:3,name:'박지호',dept:'디자인학과',part:'디자인',role:'파트장',gen:'3기'},
+    {id:4,name:'최다은',dept:'산업공학',part:'마케팅',role:'멤버',gen:'1기'},
+    {id:5,name:'오지민',dept:'경영학과',part:'기획',role:'임원진',gen:'2기'},
+  ];
+  faqs = [
+    {id:1,q:'활동 시간은 언제인가요?',a:'매주 수요일 오후 7시부터 9시까지 진행됩니다.'},
+    {id:2,q:'창업 경험이 없어도 지원할 수 있나요?',a:'창업에 대한 관심과 열정이 있다면 누구든지 지원 가능합니다.'},
+    {id:3,q:'어떤 사람들을 만날 수 있나요?',a:'다양한 학과와 직군의 사람들을 만날 수 있습니다.'},
+    {id:4,q:'실제 창업까지 이어지는 팀이 있나요?',a:'다양한 알럼나이와 선배 창업자들이 있으며 실제 창업 사례가 있습니다.'},
+  ];
+  posts = [
+    {id:1,board:'창업정보',author:'이민수',content:'린 스타트업 방법론 정리 — 빠른 가설 검증을 위한 MVP 설계 방법',date:'2025.03.10',views:42},
+    {id:2,board:'팀원구인',author:'박서준',content:'앱 개발 팀원 구합니다 — 프론트엔드 1명, 디자이너 1명 모집',date:'2025.03.09',views:87},
+    {id:3,board:'창업정보',author:'정다영',content:'VC 투자 유치 전 준비해야 할 서류 리스트 공유합니다',date:'2025.03.11',views:31},
+    {id:4,board:'팀원구인',author:'한지민',content:'B2B SaaS 창업 아이디어 팀원 찾아요 — 마케터, 기획자 모집',date:'2025.03.08',views:55},
+    {id:5,board:'창업정보',author:'윤서희',content:'성공한 스타트업 창업자 인터뷰 모음 — 공통점 분석 정리',date:'2025.03.06',views:73},
+    {id:6,board:'팀원구인',author:'김태현',content:'마케팅 잘 하시는 분 구합니다 — 소셜미디어 운영 경험자 우대',date:'2025.03.05',views:28},
+  ];
+  renderAll();
+}
+
+function renderAll() {
+  renderApplicants(); renderMembers(); renderFaq(); renderPosts(); renderAdmins();
+}
+
+// ── Nav ──
+const pageTitles = {applicants:'지원자 관리',members:'멤버 관리',content:'페이지 편집',faq:'FAQ 편집',community:'게시글 관리',recruit:'모집 설정',admins:'관리자 설정'};
+function nav(key, el) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + key).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('page-title').textContent = pageTitles[key];
+}
+function switchTab(tab, el) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('ct-' + tab).classList.add('active');
+  el.classList.add('active');
+}
+
+// ── Applicants ──
+let appFilter = 'all';
+const appLabel = {new:'검토 중',pass:'합격',fail:'불합격',wait:'대기'};
+const appClass = {new:'badge-blue',pass:'badge-green',fail:'badge-red',wait:'badge-yellow'};
+function renderApplicants() {
+  const q = (document.getElementById('app-search').value||'').toLowerCase();
+  let list = applicants.filter(a => (appFilter==='all'||a.status===appFilter) && (!q||a.name.includes(q)||a.dept.includes(q)));
+  const tb = document.getElementById('app-body');
+  tb.innerHTML = !list.length ? `<tr><td colspan="7" class="empty">해당하는 지원자가 없습니다</td></tr>` :
+    list.map(a=>`<tr>
+      <td>${a.name}</td><td class="cell-muted">${a.dept}</td><td>${a.part}</td><td class="cell-muted">${a.sid}</td>
+      <td><span class="badge ${appClass[a.status]}">${appLabel[a.status]}</span></td>
+      <td class="cell-muted">${a.date}</td>
+      <td>
+        <button class="btn btn-sm" onclick="setAppStatus(${a.id},'pass')">합격</button>
+        <button class="btn btn-sm" onclick="setAppStatus(${a.id},'fail')">불합격</button>
+        <button class="btn btn-sm btn-danger" onclick="confirmDelete('applicant',${a.id},'${a.name} 지원자를 삭제하시겠습니까?')">삭제</button>
+      </td></tr>`).join('');
+  document.getElementById('app-total').textContent = applicants.length;
+  document.getElementById('app-new').textContent = applicants.filter(a=>a.status==='new').length;
+  document.getElementById('app-pass').textContent = applicants.filter(a=>a.status==='pass').length;
+  document.getElementById('app-fail').textContent = applicants.filter(a=>a.status==='fail').length;
+}
+function setAppFilter(f,btn) { appFilter=f; document.querySelectorAll('#sec-applicants .filter-btn').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); renderApplicants(); }
+function setAppStatus(id,status) { applicants=applicants.map(a=>a.id===id?{...a,status}:a); renderApplicants(); toast(status==='pass'?'합격 처리되었습니다':'불합격 처리되었습니다'); }
+
+// ── Members ──
+const roleClass = {임원진:'badge-green',파트장:'badge-blue',멤버:'badge-gray'};
+function renderMembers() {
+  const q = (document.getElementById('mem-search').value||'').toLowerCase();
+  let list = members.filter(m=>!q||m.name.includes(q));
+  const tb = document.getElementById('mem-body');
+  tb.innerHTML = !list.length ? `<tr><td colspan="6" class="empty">멤버가 없습니다</td></tr>` :
+    list.map(m=>`<tr>
+      <td>${m.name}</td><td class="cell-muted">${m.dept}</td><td>${m.part}</td>
+      <td><span class="badge ${roleClass[m.role]}">${m.role}</span></td>
+      <td class="cell-muted">${m.gen}</td>
+      <td><button class="btn btn-sm">편집</button> <button class="btn btn-sm btn-danger" onclick="confirmDelete('member',${m.id},'${m.name} 멤버를 삭제하시겠습니까?')">삭제</button>
+      </td></tr>`).join('');
+  document.getElementById('mem-total').textContent = members.length;
+  document.getElementById('mem-exec').textContent = members.filter(m=>m.role==='임원진').length;
+  document.getElementById('mem-lead').textContent = members.filter(m=>m.role==='파트장').length;
+  document.getElementById('mem-gen').textContent = members.filter(m=>m.role==='멤버').length;
+}
+
+// ── FAQ ──
+function renderFaq() {
+  const tb = document.getElementById('faq-body');
+  tb.innerHTML = !faqs.length ? `<tr><td colspan="3" class="empty">FAQ가 없습니다</td></tr>` :
+    faqs.map(f=>`<tr>
+      <td class="cell-ellipsis">${f.q}</td>
+      <td class="cell-ellipsis cell-muted">${f.a}</td>
+      <td><button class="btn btn-sm">편집</button> <button class="btn btn-sm btn-danger" onclick="confirmDelete('faq',${f.id},'이 FAQ 항목을 삭제하시겠습니까?')">삭제</button>
+      </td></tr>`).join('');
+}
+
+// ── Posts ──
+let postFilter = 'all';
+const boardStyle = {'창업정보':'background:rgba(59,130,246,0.12);color:#93c5fd;','팀원구인':'background:rgba(34,197,94,0.12);color:#86efac;'};
+function renderPosts() {
+  const q = (document.getElementById('post-search').value||'').toLowerCase();
+  let list = posts.filter(p=>(postFilter==='all'||p.board===postFilter)&&(!q||p.author.includes(q)||p.content.includes(q)));
+  const tb = document.getElementById('post-body');
+  tb.innerHTML = !list.length ? `<tr><td colspan="6" class="empty">게시글이 없습니다</td></tr>` :
+    list.map(p=>`<tr>
+      <td><span style="font-size:10px;padding:2px 7px;border-radius:99px;font-weight:500;${boardStyle[p.board]}">${p.board}</span></td>
+      <td>${p.author}</td><td class="cell-ellipsis cell-muted">${p.content}</td>
+      <td class="cell-muted">${p.date}</td><td class="cell-muted">${p.views}</td>
+      <td><button class="btn btn-sm btn-danger" onclick="confirmDelete('post',${p.id},'이 게시글을 삭제하시겠습니까?')">삭제</button></td>
+    </tr>`).join('');
+  document.getElementById('post-total').textContent = posts.length;
+  document.getElementById('post-info').textContent = posts.filter(p=>p.board==='창업정보').length;
+  document.getElementById('post-team').textContent = posts.filter(p=>p.board==='팀원구인').length;
+  document.getElementById('post-week').textContent = posts.filter(p=>p.date>='2025.03.10').length;
+}
+function setPostFilter(f,btn) { postFilter=f; document.querySelectorAll('#sec-community .filter-btn').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); renderPosts(); }
+
+// ── Admins ──
+function renderAdmins() {
+  const tb = document.getElementById('admin-body');
+  tb.innerHTML = ACCOUNTS.map(a=>`<tr>
+    <td>${a.name}</td><td class="cell-muted">${a.id}</td>
+    <td><span class="badge ${a.role==='임원진'?'badge-green':'badge-blue'}">${a.role}</span></td>
+    <td class="cell-muted">-</td>
+    <td><button class="btn btn-sm">비밀번호 변경</button></td>
+  </tr>`).join('');
+}
+
+// ── Confirm ──
+let pendingDelete = null;
+function confirmDelete(type, id, msg) {
+  document.getElementById('dialog-body').textContent = msg;
+  document.getElementById('confirm-dialog').classList.add('show');
+  pendingDelete = {type, id};
+}
+function closeDialog() { document.getElementById('confirm-dialog').classList.remove('show'); pendingDelete = null; }
+document.getElementById('dialog-confirm').onclick = function() {
+  if (!pendingDelete) return;
+  const {type, id} = pendingDelete;
+  if (type==='applicant') { applicants=applicants.filter(a=>a.id!==id); renderApplicants(); }
+  if (type==='member') { members=members.filter(m=>m.id!==id); renderMembers(); }
+  if (type==='faq') { faqs=faqs.filter(f=>f.id!==id); renderFaq(); }
+  if (type==='post') { posts=posts.filter(p=>p.id!==id); renderPosts(); }
+  closeDialog(); toast('삭제되었습니다', true);
+};
+
+// ── Toast ──
+let toastTimer;
+function toast(msg, isDelete) {
+  const el = document.getElementById('toast');
+  const icon = el.querySelector('i');
+  document.getElementById('toast-msg').textContent = msg;
+  if (isDelete) { el.classList.add('error'); icon.className='ti ti-trash'; }
+  else { el.classList.remove('error'); icon.className='ti ti-check'; }
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
