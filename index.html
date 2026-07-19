@@ -316,7 +316,7 @@
               </div>
               <div>
                 <div class="field"><div class="field-label">항목 3 제목</div><input class="field-input" id="exp3-title" value="직무 스터디"></div>
-                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" id="exp3-desc" style="min-height:60px">기획, 디자인, 개발 분야별 스터디로 직무 역량을 강화합니다.</textarea></div>
+                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" id="exp3-desc" style="min-height:60px">기획, 디자인, 프론트엔드, 백엔드 분야별 스터디로 직무 역량을 강화합니다.</textarea></div>
               </div>
             </div>
             <button class="btn btn-primary" onclick="saveExperience()"><i class="ti ti-check"></i> 저장</button>
@@ -480,13 +480,15 @@
   </div>
 </div>
 
-<!-- 관리자 계정 추가 모달 -->
+<!-- 관리자 권한 부여 모달 -->
 <div class="overlay" id="admin-modal">
   <div class="dialog dialog-lg">
-    <div class="dialog-title">관리자 계정 추가</div>
-    <div class="field"><div class="field-label">이름</div><input class="field-input" id="adm-form-name"></div>
-    <div class="field"><div class="field-label">아이디</div><input class="field-input" id="adm-form-username"></div>
-    <div class="field"><div class="field-label">비밀번호</div><input class="field-input" id="adm-form-password" type="password"></div>
+    <div class="dialog-title">관리자 권한 부여</div>
+    <div class="field">
+      <div class="field-label">아이디</div>
+      <input class="field-input" id="adm-form-username">
+      <div class="cell-muted" style="margin-top: 5px;">이미 UNIS에 회원가입한 사용자의 아이디를 입력하세요</div>
+    </div>
     <div class="field"><div class="field-label">권한</div>
       <select class="field-select" id="adm-form-role">
         <option value="ADMIN">일반 관리자</option>
@@ -495,7 +497,7 @@
     </div>
     <div class="dialog-actions">
       <button class="btn" onclick="closeAdminModal()">취소</button>
-      <button class="btn btn-primary" onclick="submitAdminForm()">추가</button>
+      <button class="btn btn-primary" onclick="submitAdminForm()">권한 부여</button>
     </div>
   </div>
 </div>
@@ -514,10 +516,11 @@ const API_PREFIX = '/api/v1';
 const TOKEN_KEY = 'unis_admin_access_token';
 const REFRESH_KEY = 'unis_admin_refresh_token';
 const USERNAME_KEY = 'unis_admin_username';
+const ROLE_KEY = 'unis_admin_role';
 
 let accessToken = localStorage.getItem(TOKEN_KEY) || null;
 let refreshToken = localStorage.getItem(REFRESH_KEY) || null;
-let currentAdmin = null; // { accountId, name, username, role }
+let currentAdmin = null; // { accountId, name, loginId, role }
 
 // ── 알려진 API 명세(v1.4) 갭 ──────────────────────────────────────
 // - 11-3/11-7/11-21: 목록 조회 API에 키워드 검색 파라미터가 없어, 검색창은
@@ -581,7 +584,7 @@ async function apiFetch(path, { method = 'GET', body, params, auth = true } = {}
 
 function handleUnauthorized() {
   accessToken = null; refreshToken = null; currentAdmin = null;
-  localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(REFRESH_KEY); localStorage.removeItem(USERNAME_KEY);
+  localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(REFRESH_KEY); localStorage.removeItem(USERNAME_KEY); localStorage.removeItem(ROLE_KEY);
   document.getElementById('admin-screen').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
   document.getElementById('login-error').textContent = '세션이 만료되었습니다. 다시 로그인해주세요.';
@@ -613,13 +616,12 @@ async function tryLogin() {
     return;
   }
   try {
-    const res = await apiFetch('/admin/auth/login', { method: 'POST', auth: false, body: { username: id, password: pw } });
+    const res = await apiFetch('/auth/login', { method: 'POST', auth: false, body: { loginId: id, password: pw } });
     accessToken = res.data.accessToken;
-    refreshToken = res.data.refreshToken;
     localStorage.setItem(TOKEN_KEY, accessToken);
-    localStorage.setItem(REFRESH_KEY, refreshToken);
     localStorage.setItem(USERNAME_KEY, id);
-    await resolveCurrentAdmin(id);
+    localStorage.setItem(ROLE_KEY, res.data.role);
+    await resolveCurrentAdmin(id, res.data.role);
     document.getElementById('login-screen').style.display = 'none';
     document.getElementById('admin-screen').style.display = 'block';
     document.getElementById('login-id').value = '';
@@ -635,15 +637,16 @@ async function tryLogin() {
   document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
 });
 
-// 11-1 로그인 응답에는 사용자 정보(이름/권한)가 없어, 로그인한 계정을
-// 11-26 관리자 계정 목록에서 찾아 화면 표시 및 권한(super-admin-only) 제어에 사용합니다.
-async function resolveCurrentAdmin(username) {
+// 로그인 응답에는 role은 포함되지만 이름(name)은 없어, 로그인한 계정을
+// 11-26 관리자 계정 목록에서 찾아 화면 표시에 사용합니다. 계정 목록 조회가
+// 실패하는 경우에도 로그인 응답의 role은 신뢰할 수 있으므로 fallback으로 사용합니다.
+async function resolveCurrentAdmin(username, loginRole) {
   try {
     const res = await apiFetch('/admin/accounts');
-    const account = (res.data || []).find(a => a.username === username);
-    currentAdmin = account || { name: username, username, role: 'ADMIN' };
+    const account = (res.data || []).find(a => a.loginId === username);
+    currentAdmin = account || { name: username, loginId: username, role: loginRole || 'ADMIN' };
   } catch (e) {
-    currentAdmin = { name: username, username, role: 'ADMIN' };
+    currentAdmin = { name: username, loginId: username, role: loginRole || 'ADMIN' };
   }
   document.getElementById('user-name').textContent = currentAdmin.name;
   document.getElementById('user-role').textContent = roleLabel[currentAdmin.role] || currentAdmin.role;
@@ -658,7 +661,7 @@ function applyRolePermissions() {
 
 function logout() {
   accessToken = null; refreshToken = null; currentAdmin = null;
-  localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(REFRESH_KEY); localStorage.removeItem(USERNAME_KEY);
+  localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(REFRESH_KEY); localStorage.removeItem(USERNAME_KEY); localStorage.removeItem(ROLE_KEY);
   document.getElementById('admin-screen').style.display = 'none';
   document.getElementById('login-screen').style.display = 'flex';
   document.getElementById('login-id').value = '';
@@ -1137,34 +1140,32 @@ function renderAdmins() {
   const isSuper = currentAdmin && currentAdmin.role === 'SUPER_ADMIN';
   const tb = document.getElementById('admin-body');
   tb.innerHTML = admins.map(a=>`<tr>
-    <td>${esc(a.name)}</td><td class="cell-muted">${esc(a.username)}</td>
+    <td>${esc(a.name)}</td><td class="cell-muted">${esc(a.loginId)}</td>
     <td><span class="badge ${a.role==='SUPER_ADMIN'?'badge-green':'badge-blue'}">${roleLabel[a.role] || esc(a.role)}</span></td>
     <td class="cell-muted">${a.lastLoginAt ? formatDateTime(a.lastLoginAt) : '-'}</td>
     <td>${isSuper ? `<button class="btn btn-sm btn-danger" onclick="confirmDelete('admin',${a.accountId},'${esc(a.name)} 계정을 삭제하시겠습니까?')">삭제</button>` : `<span class="cell-muted">-</span>`}</td>
   </tr>`).join('');
 }
 function openAdminModal() {
-  document.getElementById('adm-form-name').value = '';
   document.getElementById('adm-form-username').value = '';
-  document.getElementById('adm-form-password').value = '';
   document.getElementById('adm-form-role').value = 'ADMIN';
   document.getElementById('admin-modal').classList.add('show');
 }
 function closeAdminModal() { document.getElementById('admin-modal').classList.remove('show'); }
 async function submitAdminForm() {
   const body = {
-    name: document.getElementById('adm-form-name').value.trim(),
-    username: document.getElementById('adm-form-username').value.trim(),
-    password: document.getElementById('adm-form-password').value,
+    loginId: document.getElementById('adm-form-username').value.trim(),
     role: document.getElementById('adm-form-role').value,
   };
-  if (!body.name || !body.username || !body.password) { toast('필수 항목을 입력해주세요', true); return; }
+  if (!body.loginId) { toast('아이디를 입력해주세요', true); return; }
   try {
     await apiFetch('/admin/accounts', { method: 'POST', body });
-    toast('관리자 계정이 추가되었습니다');
+    toast('관리자 권한이 부여되었습니다');
     closeAdminModal();
     await loadAdmins();
-  } catch (err) { toast(err.message, true); }
+  } catch (err) {
+    toast(err.status === 404 ? '가입되지 않은 아이디입니다' : err.message, true);
+  }
 }
 async function deleteAdminConfirmed(id) {
   try {
@@ -1208,9 +1209,10 @@ function toast(msg, isDelete) {
 // ── 세션 복원: 새로고침해도 로그인 유지 ──
 (async function restoreSession() {
   const savedUsername = localStorage.getItem(USERNAME_KEY);
+  const savedRole = localStorage.getItem(ROLE_KEY);
   if (accessToken && savedUsername) {
     try {
-      await resolveCurrentAdmin(savedUsername);
+      await resolveCurrentAdmin(savedUsername, savedRole);
       document.getElementById('login-screen').style.display = 'none';
       document.getElementById('admin-screen').style.display = 'block';
       await sectionLoaders.applicants();
