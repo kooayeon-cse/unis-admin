@@ -1,743 +1,1871 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNIS Admin</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
-<style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-  :root {
-    --bg: #0f172a; --bg2: #1e293b; --bg3: #273348;
-    --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
-    --text: #f1f5f9; --text2: #94a3b8; --text3: #475569;
-    --accent: #3b82f6; --accent-bg: rgba(59,130,246,0.12); --accent-text: #93c5fd;
-    --success: #22c55e; --success-bg: rgba(34,197,94,0.12); --success-text: #86efac;
-    --danger: #ef4444; --danger-bg: rgba(239,68,68,0.12); --danger-text: #fca5a5;
-    --warn: #f59e0b; --warn-bg: rgba(245,158,11,0.12); --warn-text: #fcd34d;
-    --radius: 8px; --radius-lg: 12px; --sidebar-w: 200px;
-  }
-  html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UNIS Admin</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #0f172a;
+        --bg2: #1e293b;
+        --bg3: #273348;
+        --border: rgba(255, 255, 255, 0.08);
+        --border2: rgba(255, 255, 255, 0.14);
+        --text: #f1f5f9;
+        --text2: #94a3b8;
+        --text3: #475569;
+        --accent: #3b82f6;
+        --accent-bg: rgba(59, 130, 246, 0.12);
+        --accent-text: #93c5fd;
+        --success: #22c55e;
+        --success-bg: rgba(34, 197, 94, 0.12);
+        --success-text: #86efac;
+        --danger: #ef4444;
+        --danger-bg: rgba(239, 68, 68, 0.12);
+        --danger-text: #fca5a5;
+        --warn: #f59e0b;
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-text: #fcd34d;
+        --radius: 8px;
+        --radius-lg: 12px;
+        --sidebar-w: 200px;
+      }
+      html,
+      body {
+        height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 14px;
+      }
 
-  /* ── Login ── */
-  #login-screen {
-    display: flex; align-items: center; justify-content: center;
-    height: 100vh; background: var(--bg);
-  }
-  .login-box {
-    width: 360px; background: var(--bg2); border: 1px solid var(--border2);
-    border-radius: var(--radius-lg); padding: 2.25rem 2rem;
-  }
-  .login-logo { font-size: 20px; font-weight: 700; color: var(--text); letter-spacing: 0.05em; margin-bottom: 4px; }
-  .login-sub { font-size: 12px; color: var(--text3); margin-bottom: 2rem; }
-  .login-field { margin-bottom: 1rem; }
-  .login-label { font-size: 11px; color: var(--text3); margin-bottom: 5px; display: block; }
-  .login-input {
-    width: 100%; background: var(--bg3); border: 1px solid var(--border2);
-    border-radius: var(--radius); color: var(--text); font-size: 13px;
-    padding: 9px 12px; font-family: inherit; transition: border-color 0.15s;
-  }
-  .login-input:focus { outline: none; border-color: var(--accent); }
-  .login-input.error { border-color: var(--danger); }
-  .login-error { font-size: 12px; color: var(--danger-text); margin-top: 10px; min-height: 18px; }
-  .login-btn {
-    width: 100%; margin-top: 1.25rem; padding: 10px; background: var(--accent);
-    border: none; border-radius: var(--radius); color: #fff; font-size: 14px;
-    font-weight: 500; cursor: pointer; font-family: inherit; transition: opacity 0.15s;
-  }
-  .login-btn:hover { opacity: 0.88; }
-  .login-hint { font-size: 11px; color: var(--text3); text-align: center; margin-top: 1.25rem; line-height: 1.6; }
+      /* ── Login ── */
+      #login-screen {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background: var(--bg);
+      }
+      .login-box {
+        width: 360px;
+        background: var(--bg2);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 2.25rem 2rem;
+      }
+      .login-logo {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: 0.05em;
+        margin-bottom: 4px;
+      }
+      .login-sub {
+        font-size: 12px;
+        color: var(--text3);
+        margin-bottom: 2rem;
+      }
+      .login-field {
+        margin-bottom: 1rem;
+      }
+      .login-label {
+        font-size: 11px;
+        color: var(--text3);
+        margin-bottom: 5px;
+        display: block;
+      }
+      .login-input {
+        width: 100%;
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        color: var(--text);
+        font-size: 13px;
+        padding: 9px 12px;
+        font-family: inherit;
+        transition: border-color 0.15s;
+      }
+      .login-input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      .login-input.error {
+        border-color: var(--danger);
+      }
+      .login-error {
+        font-size: 12px;
+        color: var(--danger-text);
+        margin-top: 10px;
+        min-height: 18px;
+      }
+      .login-btn {
+        width: 100%;
+        margin-top: 1.25rem;
+        padding: 10px;
+        background: var(--accent);
+        border: none;
+        border-radius: var(--radius);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: inherit;
+        transition: opacity 0.15s;
+      }
+      .login-btn:hover {
+        opacity: 0.88;
+      }
+      .login-hint {
+        font-size: 11px;
+        color: var(--text3);
+        text-align: center;
+        margin-top: 1.25rem;
+        line-height: 1.6;
+      }
 
-  /* ── Admin layout ── */
-  #admin-screen { display: none; height: 100vh; }
-  .layout { display: flex; height: 100vh; }
-  .sidebar { width: var(--sidebar-w); flex-shrink: 0; background: var(--bg2); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
-  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-  .topbar { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0 1.5rem; height: 52px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-  .content { flex: 1; overflow-y: auto; padding: 1.5rem; }
+      /* ── Admin layout ── */
+      #admin-screen {
+        display: none;
+        height: 100vh;
+      }
+      .layout {
+        display: flex;
+        height: 100vh;
+      }
+      .sidebar {
+        width: var(--sidebar-w);
+        flex-shrink: 0;
+        background: var(--bg2);
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+      }
+      .main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .topbar {
+        background: var(--bg2);
+        border-bottom: 1px solid var(--border);
+        padding: 0 1.5rem;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-shrink: 0;
+      }
+      .content {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1.5rem;
+      }
 
-  .sidebar-logo { padding: 1.25rem 1rem; border-bottom: 1px solid var(--border); }
-  .sidebar-logo-title { font-size: 16px; font-weight: 600; color: var(--text); letter-spacing: 0.04em; }
-  .sidebar-logo-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
-  .nav-group-label { font-size: 10px; color: var(--text3); letter-spacing: 0.1em; padding: 1rem 1rem 0.3rem; text-transform: uppercase; }
-  .nav-item { display: flex; align-items: center; gap: 9px; padding: 0.5rem 1rem; font-size: 13px; color: var(--text2); cursor: pointer; transition: background 0.1s, color 0.1s; user-select: none; }
-  .nav-item:hover { background: var(--bg3); color: var(--text); }
-  .nav-item.active { background: var(--accent-bg); color: var(--accent-text); font-weight: 500; }
-  .nav-item i { font-size: 16px; flex-shrink: 0; }
-  .nav-bottom { margin-top: auto; border-top: 1px solid var(--border); padding: 0.75rem 0; }
+      .sidebar-logo {
+        padding: 1.25rem 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .sidebar-logo-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text);
+        letter-spacing: 0.04em;
+      }
+      .sidebar-logo-sub {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 2px;
+      }
+      .nav-group-label {
+        font-size: 10px;
+        color: var(--text3);
+        letter-spacing: 0.1em;
+        padding: 1rem 1rem 0.3rem;
+        text-transform: uppercase;
+      }
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 0.5rem 1rem;
+        font-size: 13px;
+        color: var(--text2);
+        cursor: pointer;
+        transition:
+          background 0.1s,
+          color 0.1s;
+        user-select: none;
+      }
+      .nav-item:hover {
+        background: var(--bg3);
+        color: var(--text);
+      }
+      .nav-item.active {
+        background: var(--accent-bg);
+        color: var(--accent-text);
+        font-weight: 500;
+      }
+      .nav-item i {
+        font-size: 16px;
+        flex-shrink: 0;
+      }
+      .nav-bottom {
+        margin-top: auto;
+        border-top: 1px solid var(--border);
+        padding: 0.75rem 0;
+      }
 
-  .page-title { font-size: 14px; font-weight: 500; color: var(--text); }
-  .topbar-right { display: flex; align-items: center; gap: 10px; }
-  .user-chip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 99px; background: var(--bg3); border: 1px solid var(--border); }
-  .avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--accent-bg); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--accent-text); flex-shrink: 0; }
-  .user-name { font-size: 12px; color: var(--text2); }
-  .role-pill { font-size: 10px; background: var(--success-bg); color: var(--success-text); padding: 2px 8px; border-radius: 99px; }
+      .page-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .topbar-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .user-chip {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 4px 10px 4px 4px;
+        border-radius: 99px;
+        background: var(--bg3);
+        border: 1px solid var(--border);
+      }
+      .avatar {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--accent-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--accent-text);
+        flex-shrink: 0;
+      }
+      .user-name {
+        font-size: 12px;
+        color: var(--text2);
+      }
+      .role-pill {
+        font-size: 10px;
+        background: var(--success-bg);
+        color: var(--success-text);
+        padding: 2px 8px;
+        border-radius: 99px;
+      }
 
-  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 1.25rem; }
-  .stat-card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.125rem; }
-  .stat-label { font-size: 11px; color: var(--text3); margin-bottom: 6px; }
-  .stat-val { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1; }
-  .stat-sub { font-size: 11px; color: var(--text3); margin-top: 4px; }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 1.25rem;
+      }
+      .stat-card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 1rem 1.125rem;
+      }
+      .stat-label {
+        font-size: 11px;
+        color: var(--text3);
+        margin-bottom: 6px;
+      }
+      .stat-val {
+        font-size: 26px;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1;
+      }
+      .stat-sub {
+        font-size: 11px;
+        color: var(--text3);
+        margin-top: 4px;
+      }
 
-  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); margin-bottom: 1.25rem; overflow: hidden; }
-  .card-header { padding: 0.875rem 1.125rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .card-title { font-size: 13px; font-weight: 500; color: var(--text); }
-  .card-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+      .card {
+        background: var(--bg2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        margin-bottom: 1.25rem;
+        overflow: hidden;
+      }
+      .card-header {
+        padding: 0.875rem 1.125rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .card-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .card-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
 
-  table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 13px; }
-  th { padding: 0.5rem 0.875rem; text-align: left; font-size: 11px; font-weight: 400; color: var(--text3); border-bottom: 1px solid var(--border); }
-  td { padding: 0.65rem 0.875rem; color: var(--text); border-bottom: 1px solid var(--border); vertical-align: middle; }
-  tr:last-child td { border-bottom: none; }
-  tbody tr:hover td { background: var(--bg3); }
-  .cell-muted { color: var(--text2); font-size: 12px; }
-  .cell-ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: 13px;
+      }
+      th {
+        padding: 0.5rem 0.875rem;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 400;
+        color: var(--text3);
+        border-bottom: 1px solid var(--border);
+      }
+      td {
+        padding: 0.65rem 0.875rem;
+        color: var(--text);
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+      }
+      tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr:hover td {
+        background: var(--bg3);
+      }
+      .cell-muted {
+        color: var(--text2);
+        font-size: 12px;
+      }
+      .cell-ellipsis {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
 
-  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 99px; }
-  .badge-blue { background: var(--accent-bg); color: var(--accent-text); }
-  .badge-green { background: var(--success-bg); color: var(--success-text); }
-  .badge-red { background: var(--danger-bg); color: var(--danger-text); }
-  .badge-yellow { background: var(--warn-bg); color: var(--warn-text); }
-  .badge-gray { background: rgba(255,255,255,0.06); color: var(--text2); }
+      .badge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 500;
+        padding: 2px 8px;
+        border-radius: 99px;
+      }
+      .badge-blue {
+        background: var(--accent-bg);
+        color: var(--accent-text);
+      }
+      .badge-green {
+        background: var(--success-bg);
+        color: var(--success-text);
+      }
+      .badge-red {
+        background: var(--danger-bg);
+        color: var(--danger-text);
+      }
+      .badge-yellow {
+        background: var(--warn-bg);
+        color: var(--warn-text);
+      }
+      .badge-gray {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text2);
+      }
 
-  .btn { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 5px 12px; border-radius: var(--radius); border: 1px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; transition: background 0.1s, color 0.1s; font-family: inherit; white-space: nowrap; }
-  .btn:hover { background: var(--bg3); color: var(--text); }
-  .btn-primary { border-color: var(--accent); background: var(--accent-bg); color: var(--accent-text); }
-  .btn-primary:hover { background: rgba(59,130,246,0.2); }
-  .btn-danger { border-color: var(--danger); background: var(--danger-bg); color: var(--danger-text); }
-  .btn-danger:hover { background: rgba(239,68,68,0.2); }
-  .btn-sm { font-size: 11px; padding: 3px 9px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 12px;
+        padding: 5px 12px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border2);
+        background: transparent;
+        color: var(--text2);
+        cursor: pointer;
+        transition:
+          background 0.1s,
+          color 0.1s;
+        font-family: inherit;
+        white-space: nowrap;
+      }
+      .btn:hover {
+        background: var(--bg3);
+        color: var(--text);
+      }
+      .btn-primary {
+        border-color: var(--accent);
+        background: var(--accent-bg);
+        color: var(--accent-text);
+      }
+      .btn-primary:hover {
+        background: rgba(59, 130, 246, 0.2);
+      }
+      .btn-danger {
+        border-color: var(--danger);
+        background: var(--danger-bg);
+        color: var(--danger-text);
+      }
+      .btn-danger:hover {
+        background: rgba(239, 68, 68, 0.2);
+      }
+      .btn-sm {
+        font-size: 11px;
+        padding: 3px 9px;
+      }
 
-  .filter-btn { font-size: 11px; padding: 3px 11px; border-radius: 99px; border: 1px solid var(--border2); background: transparent; color: var(--text2); cursor: pointer; transition: all 0.1s; font-family: inherit; }
-  .filter-btn:hover { background: var(--bg3); color: var(--text); }
-  .filter-btn.on { background: var(--accent-bg); color: var(--accent-text); border-color: var(--accent); font-weight: 500; }
+      .filter-btn {
+        font-size: 11px;
+        padding: 3px 11px;
+        border-radius: 99px;
+        border: 1px solid var(--border2);
+        background: transparent;
+        color: var(--text2);
+        cursor: pointer;
+        transition: all 0.1s;
+        font-family: inherit;
+      }
+      .filter-btn:hover {
+        background: var(--bg3);
+        color: var(--text);
+      }
+      .filter-btn.on {
+        background: var(--accent-bg);
+        color: var(--accent-text);
+        border-color: var(--accent);
+        font-weight: 500;
+      }
 
-  .search-wrap { position: relative; }
-  .search-wrap i { position: absolute; left: 9px; top: 50%; transform: translateY(-50%); font-size: 14px; color: var(--text3); pointer-events: none; }
-  .search-input { background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--text); font-size: 12px; padding: 5px 10px 5px 30px; font-family: inherit; width: 180px; }
-  .search-input::placeholder { color: var(--text3); }
-  .search-input:focus { outline: none; border-color: var(--accent); }
+      .search-wrap {
+        position: relative;
+      }
+      .search-wrap i {
+        position: absolute;
+        left: 9px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 14px;
+        color: var(--text3);
+        pointer-events: none;
+      }
+      .search-input {
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        color: var(--text);
+        font-size: 12px;
+        padding: 5px 10px 5px 30px;
+        font-family: inherit;
+        width: 180px;
+      }
+      .search-input::placeholder {
+        color: var(--text3);
+      }
+      .search-input:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
 
-  .field { margin-bottom: 1rem; }
-  .field-label { font-size: 11px; color: var(--text3); margin-bottom: 5px; }
-  .field-input, .field-select, .field-textarea { background: var(--bg3); border: 1px solid var(--border2); border-radius: var(--radius); color: var(--text); font-size: 13px; padding: 7px 10px; font-family: inherit; width: 100%; }
-  .field-input:focus, .field-select:focus, .field-textarea:focus { outline: none; border-color: var(--accent); }
-  .field-textarea { resize: vertical; min-height: 72px; }
-  .field-select option { background: var(--bg2); }
+      .field {
+        margin-bottom: 1rem;
+      }
+      .field-label {
+        font-size: 11px;
+        color: var(--text3);
+        margin-bottom: 5px;
+      }
+      .field-input,
+      .field-select,
+      .field-textarea {
+        background: var(--bg3);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        color: var(--text);
+        font-size: 13px;
+        padding: 7px 10px;
+        font-family: inherit;
+        width: 100%;
+      }
+      .field-input:focus,
+      .field-select:focus,
+      .field-textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      .field-textarea {
+        resize: vertical;
+        min-height: 72px;
+      }
+      .field-select option {
+        background: var(--bg2);
+      }
 
-  .editor-wrap { padding: 1.125rem; }
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+      .editor-wrap {
+        padding: 1.125rem;
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .three-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 1rem;
+      }
 
-  .tabs { display: flex; border-bottom: 1px solid var(--border); padding: 0 1.125rem; }
-  .tab { font-size: 13px; padding: 0.65rem 1rem; color: var(--text2); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.1s; }
-  .tab:hover { color: var(--text); }
-  .tab.active { color: var(--accent-text); border-bottom-color: var(--accent); font-weight: 500; }
+      .tabs {
+        display: flex;
+        border-bottom: 1px solid var(--border);
+        padding: 0 1.125rem;
+      }
+      .tab {
+        font-size: 13px;
+        padding: 0.65rem 1rem;
+        color: var(--text2);
+        cursor: pointer;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        transition: color 0.1s;
+      }
+      .tab:hover {
+        color: var(--text);
+      }
+      .tab.active {
+        color: var(--accent-text);
+        border-bottom-color: var(--accent);
+        font-weight: 500;
+      }
 
-  .sec { display: none; }
-  .sec.active { display: block; }
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-  .empty { text-align: center; padding: 2.5rem; color: var(--text3); font-size: 13px; }
+      .sec {
+        display: none;
+      }
+      .sec.active {
+        display: block;
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+      .empty {
+        text-align: center;
+        padding: 2.5rem;
+        color: var(--text3);
+        font-size: 13px;
+      }
 
-  .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; align-items: center; justify-content: center; }
-  .overlay.show { display: flex; }
-  .dialog { background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius-lg); padding: 1.5rem; width: 340px; }
-  .dialog-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
-  .dialog-body { font-size: 13px; color: var(--text2); margin-bottom: 1.25rem; line-height: 1.6; }
-  .dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 1rem; }
+      .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.6);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+      }
+      .overlay.show {
+        display: flex;
+      }
+      .dialog {
+        background: var(--bg2);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        width: 340px;
+      }
+      .dialog-title {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .dialog-body {
+        font-size: 13px;
+        color: var(--text2);
+        margin-bottom: 1.25rem;
+        line-height: 1.6;
+      }
+      .dialog-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+        margin-top: 1rem;
+      }
 
-  .dialog-lg { width: 480px; max-height: 82vh; overflow-y: auto; }
-  .detail-block { margin-bottom: 14px; }
-  .detail-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
-  .detail-value { font-size: 13px; color: var(--text); line-height: 1.6; white-space: pre-wrap; }
-  .status-actions { display: flex; gap: 8px; margin-top: 1.25rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 1rem; }
-  .load-more-row td { text-align: center; padding: 0.75rem; border-bottom: none; }
+      .dialog-lg {
+        width: 480px;
+        max-height: 82vh;
+        overflow-y: auto;
+      }
+      .detail-block {
+        margin-bottom: 14px;
+      }
+      .detail-label {
+        font-size: 11px;
+        color: var(--text3);
+        margin-bottom: 4px;
+      }
+      .detail-value {
+        font-size: 13px;
+        color: var(--text);
+        line-height: 1.6;
+        white-space: pre-wrap;
+      }
+      .status-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 1.25rem;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
+      }
+      .load-more-row td {
+        text-align: center;
+        padding: 0.75rem;
+        border-bottom: none;
+      }
 
-  .toast { position: fixed; bottom: 1.5rem; right: 1.5rem; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius); padding: 0.75rem 1rem; font-size: 13px; color: var(--text); z-index: 200; display: flex; align-items: center; gap: 8px; opacity: 0; transform: translateY(8px); transition: all 0.2s; pointer-events: none; }
-  .toast.show { opacity: 1; transform: translateY(0); }
-  .toast i { font-size: 16px; color: var(--success); }
-  .toast.error i { color: var(--danger); }
-</style>
-</head>
-<body>
-
-<!-- ── Login ── -->
-<div id="login-screen">
-  <div class="login-box">
-    <div class="login-logo">UNIS</div>
-    <div class="login-sub">관리자 페이지</div>
-    <div class="login-field">
-      <label class="login-label">아이디</label>
-      <input class="login-input" id="login-id" type="text" placeholder="아이디 입력" autocomplete="username">
-    </div>
-    <div class="login-field">
-      <label class="login-label">비밀번호</label>
-      <input class="login-input" id="login-pw" type="password" placeholder="비밀번호 입력" autocomplete="current-password">
-    </div>
-    <div class="login-error" id="login-error"></div>
-    <button class="login-btn" onclick="tryLogin()">로그인</button>
-    <div class="login-hint">접근 권한이 필요하면 임원진에게 문의하세요</div>
-  </div>
-</div>
-
-<!-- ── Admin ── -->
-<div id="admin-screen">
-<div class="layout">
-  <aside class="sidebar">
-    <div class="sidebar-logo">
-      <div class="sidebar-logo-title">UNIS</div>
-      <div class="sidebar-logo-sub">관리자 페이지</div>
-    </div>
-    <div class="nav-group-label">운영</div>
-    <div class="nav-item active" onclick="nav('applicants',this)"><i class="ti ti-users"></i> 지원자 관리</div>
-    <div class="nav-item" onclick="nav('members',this)"><i class="ti ti-id-badge"></i> 멤버 관리</div>
-    <div class="nav-group-label">콘텐츠</div>
-    <div class="nav-item" onclick="nav('content',this)"><i class="ti ti-file-text"></i> 페이지 편집</div>
-    <div class="nav-item" onclick="nav('faq',this)"><i class="ti ti-help"></i> FAQ 편집</div>
-    <div class="nav-item" onclick="nav('community',this)"><i class="ti ti-layout-list"></i> 게시글 관리</div>
-    <div class="nav-group-label">설정</div>
-    <div class="nav-item" onclick="nav('recruit',this)"><i class="ti ti-calendar"></i> 모집 설정</div>
-    <div class="nav-item" onclick="nav('admins',this)"><i class="ti ti-shield"></i> 관리자 설정</div>
-    <div class="nav-bottom">
-      <div class="nav-item" onclick="logout()"><i class="ti ti-logout"></i> 로그아웃</div>
-    </div>
-  </aside>
-
-  <div class="main">
-    <div class="topbar">
-      <div class="page-title" id="page-title">지원자 관리</div>
-      <div class="topbar-right">
-        <div class="user-chip">
-          <div class="avatar" id="user-avatar">-</div>
-          <span class="user-name" id="user-name">-</span>
+      .toast {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        background: var(--bg2);
+        border: 1px solid var(--border2);
+        border-radius: var(--radius);
+        padding: 0.75rem 1rem;
+        font-size: 13px;
+        color: var(--text);
+        z-index: 200;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: all 0.2s;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast i {
+        font-size: 16px;
+        color: var(--success);
+      }
+      .toast.error i {
+        color: var(--danger);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ── Login ── -->
+    <div id="login-screen">
+      <div class="login-box">
+        <div class="login-logo">UNIS</div>
+        <div class="login-sub">관리자 페이지</div>
+        <div class="login-field">
+          <label class="login-label">아이디</label>
+          <input
+            class="login-input"
+            id="login-id"
+            type="text"
+            placeholder="아이디 입력"
+            autocomplete="username"
+          />
         </div>
-        <span class="role-pill" id="user-role">-</span>
+        <div class="login-field">
+          <label class="login-label">비밀번호</label>
+          <input
+            class="login-input"
+            id="login-pw"
+            type="password"
+            placeholder="비밀번호 입력"
+            autocomplete="current-password"
+          />
+        </div>
+        <div class="login-error" id="login-error"></div>
+        <button class="login-btn" onclick="tryLogin()">로그인</button>
+        <div class="login-hint">접근 권한이 필요하면 임원진에게 문의하세요</div>
       </div>
     </div>
-    <div class="content">
 
-      <!-- 지원자 -->
-      <div id="sec-applicants" class="sec active">
-        <div class="stat-grid">
-          <div class="stat-card"><div class="stat-label">전체 지원</div><div class="stat-val" id="app-total">0</div><div class="stat-sub" id="app-total-sub">이번 기수 0명</div></div>
-          <div class="stat-card"><div class="stat-label">검토 중</div><div class="stat-val" id="app-new">0</div></div>
-          <div class="stat-card"><div class="stat-label">합격</div><div class="stat-val" id="app-pass">0</div></div>
-          <div class="stat-card"><div class="stat-label">불합격</div><div class="stat-val" id="app-fail">0</div></div>
-        </div>
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">지원자 목록</div>
-            <div class="card-actions">
-              <div class="search-wrap"><i class="ti ti-search"></i><input class="search-input" placeholder="이름·학과 검색 (불러온 목록 내)" oninput="renderApplicants()" id="app-search"></div>
-              <button class="filter-btn on" onclick="setAppFilter('all',this)">전체</button>
-              <button class="filter-btn" onclick="setAppFilter('REVIEWING',this)">검토 중</button>
-              <button class="filter-btn" onclick="setAppFilter('PASSED',this)">합격</button>
-              <button class="filter-btn" onclick="setAppFilter('FAILED',this)">불합격</button>
-              <button class="filter-btn" onclick="setAppFilter('WAITING',this)">대기</button>
+    <!-- ── Admin ── -->
+    <div id="admin-screen">
+      <div class="layout">
+        <aside class="sidebar">
+          <div class="sidebar-logo">
+            <div class="sidebar-logo-title">UNIS</div>
+            <div class="sidebar-logo-sub">관리자 페이지</div>
+          </div>
+          <div class="nav-group-label">운영</div>
+          <div class="nav-item active" onclick="nav('applicants', this)">
+            <i class="ti ti-users"></i> 지원자 관리
+          </div>
+          <div class="nav-item" onclick="nav('members', this)">
+            <i class="ti ti-id-badge"></i> 멤버 관리
+          </div>
+          <div class="nav-group-label">콘텐츠</div>
+          <div class="nav-item" onclick="nav('content', this)">
+            <i class="ti ti-file-text"></i> 페이지 편집
+          </div>
+          <div class="nav-item" onclick="nav('faq', this)">
+            <i class="ti ti-help"></i> FAQ 편집
+          </div>
+          <div class="nav-item" onclick="nav('community', this)">
+            <i class="ti ti-layout-list"></i> 게시글 관리
+          </div>
+          <div class="nav-group-label">설정</div>
+          <div class="nav-item" onclick="nav('recruit', this)">
+            <i class="ti ti-calendar"></i> 모집 설정
+          </div>
+          <div class="nav-item" onclick="nav('admins', this)">
+            <i class="ti ti-shield"></i> 관리자 설정
+          </div>
+          <div class="nav-bottom">
+            <div class="nav-item" onclick="logout()">
+              <i class="ti ti-logout"></i> 로그아웃
             </div>
           </div>
-          <table><colgroup><col style="width:11%"><col style="width:14%"><col style="width:11%"><col style="width:11%"><col style="width:10%"><col style="width:12%"><col style="width:31%"></colgroup>
-            <thead><tr><th>이름</th><th>학과</th><th>지원 파트</th><th>학번</th><th>상태</th><th>지원일</th><th>액션</th></tr></thead>
-            <tbody id="app-body"></tbody>
-          </table>
-        </div>
-      </div>
+        </aside>
 
-      <!-- 멤버 -->
-      <div id="sec-members" class="sec">
-        <div class="stat-grid">
-          <div class="stat-card"><div class="stat-label">전체 멤버</div><div class="stat-val" id="mem-total">0</div></div>
-          <div class="stat-card"><div class="stat-label">임원진</div><div class="stat-val" id="mem-exec">0</div></div>
-          <div class="stat-card"><div class="stat-label">파트장</div><div class="stat-val" id="mem-lead">0</div></div>
-          <div class="stat-card"><div class="stat-label">일반 멤버</div><div class="stat-val" id="mem-gen">0</div></div>
-        </div>
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">멤버 목록</div>
-            <div class="card-actions">
-              <div class="search-wrap"><i class="ti ti-search"></i><input class="search-input" placeholder="이름 검색 (불러온 목록 내)" oninput="renderMembers()" id="mem-search"></div>
-              <button class="btn btn-primary btn-sm" onclick="openMemberModal('add')"><i class="ti ti-plus"></i> 멤버 추가</button>
-            </div>
-          </div>
-          <table><colgroup><col style="width:13%"><col style="width:16%"><col style="width:12%"><col style="width:12%"><col style="width:10%"><col style="width:37%"></colgroup>
-            <thead><tr><th>이름</th><th>학과</th><th>파트</th><th>역할</th><th>기수</th><th>액션</th></tr></thead>
-            <tbody id="mem-body"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 페이지 편집 -->
-      <div id="sec-content" class="sec">
-        <div class="card">
-          <div class="tabs">
-            <div class="tab active" onclick="switchTab('hero',this)">히어로</div>
-            <div class="tab" onclick="switchTab('about',this)">소개</div>
-            <div class="tab" onclick="switchTab('values',this)">가치</div>
-            <div class="tab" onclick="switchTab('experience',this)">경험</div>
-          </div>
-          <div class="editor-wrap tab-content active" id="ct-hero">
-            <div class="field"><div class="field-label">메인 제목</div><input class="field-input" id="hero-title" value="창업의 시작, UNIS와 함께"></div>
-            <div class="field"><div class="field-label">서브 문구</div><input class="field-input" id="hero-subtitle" value="아이디어를 실제 창업으로 연결하는 커뮤니티"></div>
-            <div class="field"><div class="field-label">CTA 버튼 텍스트</div><input class="field-input" id="hero-cta" value="지원하기" style="width:200px"></div>
-            <button class="btn btn-primary" onclick="saveHero()"><i class="ti ti-check"></i> 저장</button>
-          </div>
-          <div class="editor-wrap tab-content" id="ct-about">
-            <div class="field"><div class="field-label">섹션 레이블</div><input class="field-input" id="about-label" value="About UNIS" style="width:200px"></div>
-            <div class="field"><div class="field-label">제목</div><input class="field-input" id="about-title" value="우리는 창업을 함께 꿈꿉니다"></div>
-            <div class="field"><div class="field-label">본문</div><textarea class="field-textarea" id="about-body">UNIS는 창업에 관심 있는 다양한 전공의 학생들이 모여 함께 성장하는 커뮤니티입니다.</textarea></div>
-            <button class="btn btn-primary" onclick="saveAboutIntro()"><i class="ti ti-check"></i> 저장</button>
-          </div>
-          <div class="editor-wrap tab-content" id="ct-values">
-            <div class="two-col" style="margin-bottom:1rem">
-              <div>
-                <div class="field"><div class="field-label">가치 1 제목</div><input class="field-input" id="value1-title" value="UNIque (독보성)"></div>
-                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" id="value1-desc" style="min-height:60px">이론에서 실제 창업으로 이어지는 경험을 제공합니다.</textarea></div>
+        <div class="main">
+          <div class="topbar">
+            <div class="page-title" id="page-title">지원자 관리</div>
+            <div class="topbar-right">
+              <div class="user-chip">
+                <div class="avatar" id="user-avatar">-</div>
+                <span class="user-name" id="user-name">-</span>
               </div>
-              <div>
-                <div class="field"><div class="field-label">가치 2 제목</div><input class="field-input" id="value2-title" value="UNIson (협력)"></div>
-                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" id="value2-desc" style="min-height:60px">함께 고민하고 협업하는 과정 속에서 성장합니다.</textarea></div>
+              <span class="role-pill" id="user-role">-</span>
+            </div>
+          </div>
+          <div class="content">
+            <!-- 지원자 -->
+            <div id="sec-applicants" class="sec active">
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-label">전체 지원</div>
+                  <div class="stat-val" id="app-total">0</div>
+                  <div class="stat-sub" id="app-total-sub">이번 기수 0명</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">검토 중</div>
+                  <div class="stat-val" id="app-new">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">합격</div>
+                  <div class="stat-val" id="app-pass">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">불합격</div>
+                  <div class="stat-val" id="app-fail">0</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">지원자 목록</div>
+                  <div class="card-actions">
+                    <div class="search-wrap">
+                      <i class="ti ti-search"></i
+                      ><input
+                        class="search-input"
+                        placeholder="이름·학과 검색 (불러온 목록 내)"
+                        oninput="renderApplicants()"
+                        id="app-search"
+                      />
+                    </div>
+                    <button
+                      class="filter-btn on"
+                      onclick="setAppFilter('all', this)"
+                    >
+                      전체
+                    </button>
+                    <button
+                      class="filter-btn"
+                      onclick="setAppFilter('REVIEWING', this)"
+                    >
+                      검토 중
+                    </button>
+                    <button
+                      class="filter-btn"
+                      onclick="setAppFilter('PASSED', this)"
+                    >
+                      합격
+                    </button>
+                    <button
+                      class="filter-btn"
+                      onclick="setAppFilter('FAILED', this)"
+                    >
+                      불합격
+                    </button>
+                    <button
+                      class="filter-btn"
+                      onclick="setAppFilter('WAITING', this)"
+                    >
+                      대기
+                    </button>
+                  </div>
+                </div>
+                <table>
+                  <colgroup>
+                    <col style="width: 11%" />
+                    <col style="width: 14%" />
+                    <col style="width: 11%" />
+                    <col style="width: 11%" />
+                    <col style="width: 10%" />
+                    <col style="width: 12%" />
+                    <col style="width: 31%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>이름</th>
+                      <th>학과</th>
+                      <th>지원 파트</th>
+                      <th>학번</th>
+                      <th>상태</th>
+                      <th>지원일</th>
+                      <th>액션</th>
+                    </tr>
+                  </thead>
+                  <tbody id="app-body"></tbody>
+                </table>
               </div>
             </div>
-            <div class="field"><div class="field-label">가치 3 제목</div><input class="field-input" id="value3-title" value="Start Small, Think Big" style="width:300px"></div>
-            <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" id="value3-desc" style="min-height:60px">작은 아이디어에서 출발해 실제 성과와 수익을 창출합니다.</textarea></div>
-            <button class="btn btn-primary" onclick="saveValues()"><i class="ti ti-check"></i> 저장</button>
-          </div>
-          <div class="editor-wrap tab-content" id="ct-experience">
-            <div class="field"><div class="field-label">섹션 레이블</div><input class="field-input" id="exp-label" value="EXPERIENCE" style="width:200px"></div>
-            <div class="field"><div class="field-label">제목</div><input class="field-input" id="exp-title" value="한 기수의 모든 것"></div>
-            <div class="three-col" style="margin-bottom:1rem">
-              <div>
-                <div class="field"><div class="field-label">항목 1 제목</div><input class="field-input" id="exp1-title" value="정규 세션"></div>
-                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" id="exp1-desc" style="min-height:60px">창업과 비즈니스에 대한 이론을 넘어 실제 프로젝트를 수행합니다.</textarea></div>
-              </div>
-              <div>
-                <div class="field"><div class="field-label">항목 2 제목</div><input class="field-input" id="exp2-title" value="네트워킹"></div>
-                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" id="exp2-desc" style="min-height:60px">학회원, 창업가, 투자자 등 다양한 사람들과 인사이트를 넓힙니다.</textarea></div>
-              </div>
-              <div>
-                <div class="field"><div class="field-label">항목 3 제목</div><input class="field-input" id="exp3-title" value="직무 스터디"></div>
-                <div class="field"><div class="field-label">설명</div><textarea class="field-textarea" id="exp3-desc" style="min-height:60px">기획, 디자인, 프론트엔드, 백엔드 분야별 스터디로 직무 역량을 강화합니다.</textarea></div>
-              </div>
-            </div>
-            <button class="btn btn-primary" onclick="saveExperience()"><i class="ti ti-check"></i> 저장</button>
-          </div>
-        </div>
-      </div>
 
-      <!-- FAQ -->
-      <div id="sec-faq" class="sec">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">FAQ 목록</div>
-            <button class="btn btn-primary btn-sm" onclick="openFaqModal('add')"><i class="ti ti-plus"></i> 항목 추가</button>
-          </div>
-          <table><colgroup><col style="width:35%"><col style="width:45%"><col style="width:20%"></colgroup>
-            <thead><tr><th>질문</th><th>답변</th><th>액션</th></tr></thead>
-            <tbody id="faq-body"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 게시글 -->
-      <div id="sec-community" class="sec">
-        <div class="stat-grid">
-          <div class="stat-card"><div class="stat-label">전체 게시글</div><div class="stat-val" id="post-total">0</div></div>
-          <div class="stat-card"><div class="stat-label">창업 정보</div><div class="stat-val" id="post-info">0</div></div>
-          <div class="stat-card"><div class="stat-label">팀원 구인</div><div class="stat-val" id="post-team">0</div></div>
-          <div class="stat-card"><div class="stat-label">이번 주 신규</div><div class="stat-val" id="post-week">0</div></div>
-        </div>
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">게시글 목록</div>
-            <div class="card-actions">
-              <div class="search-wrap"><i class="ti ti-search"></i><input class="search-input" placeholder="작성자·제목 검색 (불러온 목록 내)" oninput="renderPosts()" id="post-search"></div>
-              <button class="filter-btn on" onclick="setPostFilter('all',this)">전체</button>
-              <button class="filter-btn" onclick="setPostFilter('POST',this)">창업정보</button>
-              <button class="filter-btn" onclick="setPostFilter('RECRUITMENT',this)">팀원구인</button>
-            </div>
-          </div>
-          <table><colgroup><col style="width:11%"><col style="width:11%"><col style="width:40%"><col style="width:12%"><col style="width:9%"><col style="width:17%"></colgroup>
-            <thead><tr><th>게시판</th><th>작성자</th><th>제목</th><th>작성일</th><th>조회</th><th>액션</th></tr></thead>
-            <tbody id="post-body"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- 모집 설정 -->
-      <div id="sec-recruit" class="sec">
-        <div class="card">
-          <div class="card-header"><div class="card-title">모집 설정</div></div>
-          <div class="editor-wrap">
-            <div class="two-col">
-              <div class="field"><div class="field-label">기수</div><input class="field-input" id="recruit-generation" type="number"></div>
-              <div class="field"><div class="field-label">모집 상태</div>
-                <select class="field-select" id="recruit-status">
-                  <option value="OPEN">모집 중</option>
-                  <option value="CLOSED">모집 마감</option>
-                  <option value="PREPARING">준비 중</option>
-                </select>
+            <!-- 멤버 -->
+            <div id="sec-members" class="sec">
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-label">전체 멤버</div>
+                  <div class="stat-val" id="mem-total">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">임원진</div>
+                  <div class="stat-val" id="mem-exec">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">파트장</div>
+                  <div class="stat-val" id="mem-lead">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">일반 멤버</div>
+                  <div class="stat-val" id="mem-gen">0</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">멤버 목록</div>
+                  <div class="card-actions">
+                    <div class="search-wrap">
+                      <i class="ti ti-search"></i
+                      ><input
+                        class="search-input"
+                        placeholder="이름 검색 (불러온 목록 내)"
+                        oninput="renderMembers()"
+                        id="mem-search"
+                      />
+                    </div>
+                    <button
+                      class="btn btn-primary btn-sm"
+                      onclick="openMemberModal('add')"
+                    >
+                      <i class="ti ti-plus"></i> 멤버 추가
+                    </button>
+                  </div>
+                </div>
+                <table>
+                  <colgroup>
+                    <col style="width: 13%" />
+                    <col style="width: 16%" />
+                    <col style="width: 12%" />
+                    <col style="width: 12%" />
+                    <col style="width: 10%" />
+                    <col style="width: 37%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>이름</th>
+                      <th>학과</th>
+                      <th>파트</th>
+                      <th>역할</th>
+                      <th>기수</th>
+                      <th>액션</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mem-body"></tbody>
+                </table>
               </div>
             </div>
-            <div class="two-col">
-              <div class="field"><div class="field-label">지원 시작일</div><input class="field-input" id="recruit-start" type="date"></div>
-              <div class="field"><div class="field-label">지원 마감일</div><input class="field-input" id="recruit-end" type="date"></div>
+
+            <!-- 페이지 편집 -->
+            <div id="sec-content" class="sec">
+              <div class="card">
+                <div class="tabs">
+                  <div class="tab active" onclick="switchTab('hero', this)">
+                    히어로
+                  </div>
+                  <div class="tab" onclick="switchTab('about', this)">소개</div>
+                  <div class="tab" onclick="switchTab('values', this)">
+                    가치
+                  </div>
+                  <div class="tab" onclick="switchTab('experience', this)">
+                    경험
+                  </div>
+                </div>
+                <div class="editor-wrap tab-content active" id="ct-hero">
+                  <div class="field">
+                    <div class="field-label">메인 제목</div>
+                    <input
+                      class="field-input"
+                      id="hero-title"
+                      value="창업의 시작, UNIS와 함께"
+                    />
+                  </div>
+                  <div class="field">
+                    <div class="field-label">서브 문구</div>
+                    <input
+                      class="field-input"
+                      id="hero-subtitle"
+                      value="아이디어를 실제 창업으로 연결하는 커뮤니티"
+                    />
+                  </div>
+                  <div class="field">
+                    <div class="field-label">CTA 버튼 텍스트</div>
+                    <input
+                      class="field-input"
+                      id="hero-cta"
+                      value="지원하기"
+                      style="width: 200px"
+                    />
+                  </div>
+                  <button class="btn btn-primary" onclick="saveHero()">
+                    <i class="ti ti-check"></i> 저장
+                  </button>
+                </div>
+                <div class="editor-wrap tab-content" id="ct-about">
+                  <div class="field">
+                    <div class="field-label">섹션 레이블</div>
+                    <input
+                      class="field-input"
+                      id="about-label"
+                      value="About UNIS"
+                      style="width: 200px"
+                    />
+                  </div>
+                  <div class="field">
+                    <div class="field-label">제목</div>
+                    <input
+                      class="field-input"
+                      id="about-title"
+                      value="우리는 창업을 함께 꿈꿉니다"
+                    />
+                  </div>
+                  <div class="field">
+                    <div class="field-label">본문</div>
+                    <textarea class="field-textarea" id="about-body">
+UNIS는 창업에 관심 있는 다양한 전공의 학생들이 모여 함께 성장하는 커뮤니티입니다.</textarea
+                    >
+                  </div>
+                  <button class="btn btn-primary" onclick="saveAboutIntro()">
+                    <i class="ti ti-check"></i> 저장
+                  </button>
+                </div>
+                <div class="editor-wrap tab-content" id="ct-values">
+                  <div class="two-col" style="margin-bottom: 1rem">
+                    <div>
+                      <div class="field">
+                        <div class="field-label">가치 1 제목</div>
+                        <input
+                          class="field-input"
+                          id="value1-title"
+                          value="UNIque (독보성)"
+                        />
+                      </div>
+                      <div class="field">
+                        <div class="field-label">설명</div>
+                        <textarea
+                          class="field-textarea"
+                          id="value1-desc"
+                          style="min-height: 60px"
+                        >
+이론에서 실제 창업으로 이어지는 경험을 제공합니다.</textarea
+                        >
+                      </div>
+                    </div>
+                    <div>
+                      <div class="field">
+                        <div class="field-label">가치 2 제목</div>
+                        <input
+                          class="field-input"
+                          id="value2-title"
+                          value="UNIson (협력)"
+                        />
+                      </div>
+                      <div class="field">
+                        <div class="field-label">설명</div>
+                        <textarea
+                          class="field-textarea"
+                          id="value2-desc"
+                          style="min-height: 60px"
+                        >
+함께 고민하고 협업하는 과정 속에서 성장합니다.</textarea
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <div class="field-label">가치 3 제목</div>
+                    <input
+                      class="field-input"
+                      id="value3-title"
+                      value="Start Small, Think Big"
+                      style="width: 300px"
+                    />
+                  </div>
+                  <div class="field">
+                    <div class="field-label">설명</div>
+                    <textarea
+                      class="field-textarea"
+                      id="value3-desc"
+                      style="min-height: 60px"
+                    >
+작은 아이디어에서 출발해 실제 성과와 수익을 창출합니다.</textarea
+                    >
+                  </div>
+                  <button class="btn btn-primary" onclick="saveValues()">
+                    <i class="ti ti-check"></i> 저장
+                  </button>
+                </div>
+                <div class="editor-wrap tab-content" id="ct-experience">
+                  <div class="field">
+                    <div class="field-label">섹션 레이블</div>
+                    <input
+                      class="field-input"
+                      id="exp-label"
+                      value="EXPERIENCE"
+                      style="width: 200px"
+                    />
+                  </div>
+                  <div class="field">
+                    <div class="field-label">제목</div>
+                    <input
+                      class="field-input"
+                      id="exp-title"
+                      value="한 기수의 모든 것"
+                    />
+                  </div>
+                  <div class="three-col" style="margin-bottom: 1rem">
+                    <div>
+                      <div class="field">
+                        <div class="field-label">항목 1 제목</div>
+                        <input
+                          class="field-input"
+                          id="exp1-title"
+                          value="정규 세션"
+                        />
+                      </div>
+                      <div class="field">
+                        <div class="field-label">설명</div>
+                        <textarea
+                          class="field-textarea"
+                          id="exp1-desc"
+                          style="min-height: 60px"
+                        >
+창업과 비즈니스에 대한 이론을 넘어 실제 프로젝트를 수행합니다.</textarea
+                        >
+                      </div>
+                    </div>
+                    <div>
+                      <div class="field">
+                        <div class="field-label">항목 2 제목</div>
+                        <input
+                          class="field-input"
+                          id="exp2-title"
+                          value="네트워킹"
+                        />
+                      </div>
+                      <div class="field">
+                        <div class="field-label">설명</div>
+                        <textarea
+                          class="field-textarea"
+                          id="exp2-desc"
+                          style="min-height: 60px"
+                        >
+학회원, 창업가, 투자자 등 다양한 사람들과 인사이트를 넓힙니다.</textarea
+                        >
+                      </div>
+                    </div>
+                    <div>
+                      <div class="field">
+                        <div class="field-label">항목 3 제목</div>
+                        <input
+                          class="field-input"
+                          id="exp3-title"
+                          value="직무 스터디"
+                        />
+                      </div>
+                      <div class="field">
+                        <div class="field-label">설명</div>
+                        <textarea
+                          class="field-textarea"
+                          id="exp3-desc"
+                          style="min-height: 60px"
+                        >
+기획, 디자인, 프론트엔드, 백엔드 분야별 스터디로 직무 역량을 강화합니다.</textarea
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <button class="btn btn-primary" onclick="saveExperience()">
+                    <i class="ti ti-check"></i> 저장
+                  </button>
+                </div>
+              </div>
             </div>
-            <div class="two-col">
-              <div class="field"><div class="field-label">모집 인원</div><input class="field-input" id="recruit-capacity" type="number" style="width:120px"></div>
-              <div class="field"><div class="field-label">활동 요일·시간</div><input class="field-input" id="recruit-schedule"></div>
+
+            <!-- FAQ -->
+            <div id="sec-faq" class="sec">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">FAQ 목록</div>
+                  <button
+                    class="btn btn-primary btn-sm"
+                    onclick="openFaqModal('add')"
+                  >
+                    <i class="ti ti-plus"></i> 항목 추가
+                  </button>
+                </div>
+                <table>
+                  <colgroup>
+                    <col style="width: 35%" />
+                    <col style="width: 45%" />
+                    <col style="width: 20%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>질문</th>
+                      <th>답변</th>
+                      <th>액션</th>
+                    </tr>
+                  </thead>
+                  <tbody id="faq-body"></tbody>
+                </table>
+              </div>
             </div>
-            <div class="field"><div class="field-label">서류 결과 발송 일시</div><input class="field-input" id="recruit-result-announce" type="datetime-local" style="width:260px"></div>
-            <button class="btn btn-primary" onclick="saveRecruitSettings()"><i class="ti ti-check"></i> 저장</button>
+
+            <!-- 게시글 -->
+            <div id="sec-community" class="sec">
+              <div class="stat-grid">
+                <div class="stat-card">
+                  <div class="stat-label">전체 게시글</div>
+                  <div class="stat-val" id="post-total">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">창업 정보</div>
+                  <div class="stat-val" id="post-info">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">팀원 구인</div>
+                  <div class="stat-val" id="post-team">0</div>
+                </div>
+                <div class="stat-card">
+                  <div class="stat-label">이번 주 신규</div>
+                  <div class="stat-val" id="post-week">0</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">게시글 목록</div>
+                  <div class="card-actions">
+                    <div class="search-wrap">
+                      <i class="ti ti-search"></i
+                      ><input
+                        class="search-input"
+                        placeholder="작성자·제목 검색 (불러온 목록 내)"
+                        oninput="renderPosts()"
+                        id="post-search"
+                      />
+                    </div>
+                    <button
+                      class="filter-btn on"
+                      onclick="setPostFilter('all', this)"
+                    >
+                      전체
+                    </button>
+                    <button
+                      class="filter-btn"
+                      onclick="setPostFilter('POST', this)"
+                    >
+                      창업정보
+                    </button>
+                    <button
+                      class="filter-btn"
+                      onclick="setPostFilter('RECRUITMENT', this)"
+                    >
+                      팀원구인
+                    </button>
+                  </div>
+                </div>
+                <table>
+                  <colgroup>
+                    <col style="width: 11%" />
+                    <col style="width: 11%" />
+                    <col style="width: 40%" />
+                    <col style="width: 12%" />
+                    <col style="width: 9%" />
+                    <col style="width: 17%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>게시판</th>
+                      <th>작성자</th>
+                      <th>제목</th>
+                      <th>작성일</th>
+                      <th>조회</th>
+                      <th>액션</th>
+                    </tr>
+                  </thead>
+                  <tbody id="post-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 모집 설정 -->
+            <div id="sec-recruit" class="sec">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">모집 설정</div>
+                </div>
+                <div class="editor-wrap">
+                  <div class="two-col">
+                    <div class="field">
+                      <div class="field-label">기수</div>
+                      <input
+                        class="field-input"
+                        id="recruit-generation"
+                        type="number"
+                      />
+                    </div>
+                    <div class="field">
+                      <div class="field-label">모집 상태</div>
+                      <select class="field-select" id="recruit-status">
+                        <option value="OPEN">모집 중</option>
+                        <option value="CLOSED">모집 마감</option>
+                        <option value="PREPARING">준비 중</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="two-col">
+                    <div class="field">
+                      <div class="field-label">지원 시작일</div>
+                      <input
+                        class="field-input"
+                        id="recruit-start"
+                        type="date"
+                      />
+                    </div>
+                    <div class="field">
+                      <div class="field-label">지원 마감일</div>
+                      <input class="field-input" id="recruit-end" type="date" />
+                    </div>
+                  </div>
+                  <div class="two-col">
+                    <div class="field">
+                      <div class="field-label">모집 인원</div>
+                      <input
+                        class="field-input"
+                        id="recruit-capacity"
+                        type="number"
+                        style="width: 120px"
+                      />
+                    </div>
+                    <div class="field">
+                      <div class="field-label">활동 요일·시간</div>
+                      <input class="field-input" id="recruit-schedule" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <div class="field-label">서류 결과 발송 일시</div>
+                    <input
+                      class="field-input"
+                      id="recruit-result-announce"
+                      type="datetime-local"
+                      style="width: 260px"
+                    />
+                  </div>
+                  <button
+                    class="btn btn-primary"
+                    onclick="saveRecruitSettings()"
+                  >
+                    <i class="ti ti-check"></i> 저장
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 관리자 설정 -->
+            <div id="sec-admins" class="sec">
+              <div class="card">
+                <div class="card-header">
+                  <div class="card-title">관리자 계정 목록</div>
+                  <button
+                    class="btn btn-primary btn-sm super-admin-only"
+                    onclick="openAdminModal()"
+                    style="display: none"
+                  >
+                    <i class="ti ti-plus"></i> 계정 추가
+                  </button>
+                </div>
+                <table>
+                  <colgroup>
+                    <col style="width: 16%" />
+                    <col style="width: 20%" />
+                    <col style="width: 18%" />
+                    <col style="width: 18%" />
+                    <col style="width: 28%" />
+                  </colgroup>
+                  <thead>
+                    <tr>
+                      <th>이름</th>
+                      <th>아이디</th>
+                      <th>권한</th>
+                      <th>마지막 접속</th>
+                      <th>액션</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-body"></tbody>
+                </table>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- 관리자 설정 -->
-      <div id="sec-admins" class="sec">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">관리자 계정 목록</div>
-            <button class="btn btn-primary btn-sm super-admin-only" onclick="openAdminModal()" style="display:none"><i class="ti ti-plus"></i> 계정 추가</button>
-          </div>
-          <table><colgroup><col style="width:16%"><col style="width:20%"><col style="width:18%"><col style="width:18%"><col style="width:28%"></colgroup>
-            <thead><tr><th>이름</th><th>아이디</th><th>권한</th><th>마지막 접속</th><th>액션</th></tr></thead>
-            <tbody id="admin-body"></tbody>
-          </table>
+    <!-- Confirm dialog -->
+    <div class="overlay" id="confirm-dialog">
+      <div class="dialog">
+        <div class="dialog-title">삭제 확인</div>
+        <div class="dialog-body" id="dialog-body">정말 삭제하시겠습니까?</div>
+        <div class="dialog-actions">
+          <button class="btn" onclick="closeDialog()">취소</button>
+          <button class="btn btn-danger" id="dialog-confirm">삭제</button>
         </div>
       </div>
-
     </div>
-  </div>
-</div>
-</div>
 
-<!-- Confirm dialog -->
-<div class="overlay" id="confirm-dialog">
-  <div class="dialog">
-    <div class="dialog-title">삭제 확인</div>
-    <div class="dialog-body" id="dialog-body">정말 삭제하시겠습니까?</div>
-    <div class="dialog-actions">
-      <button class="btn" onclick="closeDialog()">취소</button>
-      <button class="btn btn-danger" id="dialog-confirm">삭제</button>
-    </div>
-  </div>
-</div>
-
-<!-- 지원자 상세 모달 (11-4) -->
-<div class="overlay" id="applicant-modal">
-  <div class="dialog dialog-lg">
-    <div class="dialog-title">지원자 상세</div>
-    <div id="applicant-detail-body"><div class="empty">불러오는 중...</div></div>
-    <div class="dialog-actions">
-      <button class="btn" onclick="closeApplicantModal()">닫기</button>
-    </div>
-  </div>
-</div>
-
-<!-- 멤버 추가/편집 모달 -->
-<div class="overlay" id="member-modal">
-  <div class="dialog dialog-lg">
-    <div class="dialog-title" id="member-modal-title">멤버 추가</div>
-    <div class="field"><div class="field-label">이름</div><input class="field-input" id="mem-form-name"></div>
-    <div class="two-col">
-      <div class="field"><div class="field-label">학과</div><input class="field-input" id="mem-form-dept"></div>
-      <div class="field"><div class="field-label">기수</div><input class="field-input" id="mem-form-gen" type="number"></div>
-    </div>
-    <div class="two-col">
-      <div class="field"><div class="field-label">파트</div>
-        <select class="field-select" id="mem-form-part">
-          <option value="PLANNING">기획</option>
-          <option value="DESIGN">디자인</option>
-          <option value="FRONTEND">프론트엔드</option>
-          <option value="BACKEND">백엔드</option>
-        </select>
-      </div>
-      <div class="field"><div class="field-label">역할</div>
-        <select class="field-select" id="mem-form-role">
-          <option value="GENERAL">멤버</option>
-          <option value="PART_LEADER">파트장</option>
-          <option value="EXECUTIVE">임원진</option>
-        </select>
+    <!-- 지원자 상세 모달 (11-4) -->
+    <div class="overlay" id="applicant-modal">
+      <div class="dialog dialog-lg">
+        <div class="dialog-title">지원자 상세</div>
+        <div id="applicant-detail-body">
+          <div class="empty">불러오는 중...</div>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn" onclick="closeApplicantModal()">닫기</button>
+        </div>
       </div>
     </div>
-    <div class="dialog-actions">
-      <button class="btn" onclick="closeMemberModal()">취소</button>
-      <button class="btn btn-primary" onclick="submitMemberForm()">저장</button>
+
+    <!-- 멤버 추가/편집 모달 -->
+    <div class="overlay" id="member-modal">
+      <div class="dialog dialog-lg">
+        <div class="dialog-title" id="member-modal-title">멤버 추가</div>
+        <div class="field">
+          <div class="field-label">이름</div>
+          <input class="field-input" id="mem-form-name" />
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <div class="field-label">학과</div>
+            <input class="field-input" id="mem-form-dept" />
+          </div>
+          <div class="field">
+            <div class="field-label">기수</div>
+            <input class="field-input" id="mem-form-gen" type="number" />
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <div class="field-label">파트</div>
+            <select class="field-select" id="mem-form-part">
+              <option value="PLANNING">기획</option>
+              <option value="DESIGN">디자인</option>
+              <option value="FRONTEND">프론트엔드</option>
+              <option value="BACKEND">백엔드</option>
+            </select>
+          </div>
+          <div class="field">
+            <div class="field-label">역할</div>
+            <select class="field-select" id="mem-form-role">
+              <option value="GENERAL">멤버</option>
+              <option value="PART_LEADER">파트장</option>
+              <option value="EXECUTIVE">임원진</option>
+            </select>
+          </div>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn" onclick="closeMemberModal()">취소</button>
+          <button class="btn btn-primary" onclick="submitMemberForm()">
+            저장
+          </button>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
 
-<!-- FAQ 추가/편집 모달 -->
-<div class="overlay" id="faq-modal">
-  <div class="dialog dialog-lg">
-    <div class="dialog-title" id="faq-modal-title">FAQ 추가</div>
-    <div class="field"><div class="field-label">질문</div><input class="field-input" id="faq-form-q"></div>
-    <div class="field"><div class="field-label">답변</div><textarea class="field-textarea" id="faq-form-a"></textarea></div>
-    <div class="dialog-actions">
-      <button class="btn" onclick="closeFaqModal()">취소</button>
-      <button class="btn btn-primary" onclick="submitFaqForm()">저장</button>
+    <!-- FAQ 추가/편집 모달 -->
+    <div class="overlay" id="faq-modal">
+      <div class="dialog dialog-lg">
+        <div class="dialog-title" id="faq-modal-title">FAQ 추가</div>
+        <div class="field">
+          <div class="field-label">질문</div>
+          <input class="field-input" id="faq-form-q" />
+        </div>
+        <div class="field">
+          <div class="field-label">답변</div>
+          <textarea class="field-textarea" id="faq-form-a"></textarea>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn" onclick="closeFaqModal()">취소</button>
+          <button class="btn btn-primary" onclick="submitFaqForm()">
+            저장
+          </button>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
 
-<!-- 관리자 권한 부여 모달 -->
-<div class="overlay" id="admin-modal">
-  <div class="dialog dialog-lg">
-    <div class="dialog-title">관리자 권한 부여</div>
-    <div class="field">
-      <div class="field-label">아이디</div>
-      <input class="field-input" id="adm-form-username">
-      <div class="cell-muted" style="margin-top: 5px;">이미 UNIS에 회원가입한 사용자의 아이디를 입력하세요</div>
+    <!-- 관리자 권한 부여 모달 -->
+    <div class="overlay" id="admin-modal">
+      <div class="dialog dialog-lg">
+        <div class="dialog-title">관리자 권한 부여</div>
+        <div class="field">
+          <div class="field-label">아이디</div>
+          <input class="field-input" id="adm-form-username" />
+          <div class="cell-muted" style="margin-top: 5px">
+            이미 UNIS에 회원가입한 사용자의 아이디를 입력하세요
+          </div>
+        </div>
+        <div class="field">
+          <div class="field-label">권한</div>
+          <select class="field-select" id="adm-form-role">
+            <option value="ADMIN">일반 관리자</option>
+            <option value="SUPER_ADMIN">최고 관리자</option>
+          </select>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn" onclick="closeAdminModal()">취소</button>
+          <button class="btn btn-primary" onclick="submitAdminForm()">
+            권한 부여
+          </button>
+        </div>
+      </div>
     </div>
-    <div class="field"><div class="field-label">권한</div>
-      <select class="field-select" id="adm-form-role">
-        <option value="ADMIN">일반 관리자</option>
-        <option value="SUPER_ADMIN">최고 관리자</option>
-      </select>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+      <i class="ti ti-check"></i><span id="toast-msg"></span>
     </div>
-    <div class="dialog-actions">
-      <button class="btn" onclick="closeAdminModal()">취소</button>
-      <button class="btn btn-primary" onclick="submitAdminForm()">권한 부여</button>
-    </div>
-  </div>
-</div>
 
-<!-- Toast -->
-<div class="toast" id="toast"><i class="ti ti-check"></i><span id="toast-msg"></span></div>
+    <script>
+      // ════════════════════════════════════════════════════════════════
+      // API 설정
+      // Base URL: 로컬 개발 서버. 배포 시 이 상수만 실제 서버 주소로 교체하면 됩니다.
+      // ════════════════════════════════════════════════════════════════
+      window.API_BASE_URL = "%VITE_API_BASE_URL%";
+      const API_PREFIX = "/api/v1";
 
-<script>
-// ════════════════════════════════════════════════════════════════
-// API 설정
-// Base URL: 로컬 개발 서버. 배포 시 이 상수만 실제 서버 주소로 교체하면 됩니다.
-// ════════════════════════════════════════════════════════════════
-const API_BASE_URL = 'http://localhost:8080';
-const API_PREFIX = '/api/v1';
+      const TOKEN_KEY = "unis_admin_access_token";
+      const REFRESH_KEY = "unis_admin_refresh_token";
+      const USERNAME_KEY = "unis_admin_username";
+      const ROLE_KEY = "unis_admin_role";
 
-const TOKEN_KEY = 'unis_admin_access_token';
-const REFRESH_KEY = 'unis_admin_refresh_token';
-const USERNAME_KEY = 'unis_admin_username';
-const ROLE_KEY = 'unis_admin_role';
+      let accessToken = localStorage.getItem(TOKEN_KEY) || null;
+      let refreshToken = localStorage.getItem(REFRESH_KEY) || null;
+      let currentAdmin = null; // { accountId, name, loginId, role }
 
-let accessToken = localStorage.getItem(TOKEN_KEY) || null;
-let refreshToken = localStorage.getItem(REFRESH_KEY) || null;
-let currentAdmin = null; // { accountId, name, loginId, role }
+      // ── 알려진 API 명세(v1.4) 갭 ──────────────────────────────────────
+      // - 11-3/11-7/11-21: 목록 조회 API에 키워드 검색 파라미터가 없어, 검색창은
+      //   "현재까지 불러온 페이지" 안에서만 클라이언트 필터링합니다.
+      // - 11-11: About(가치) 콘텐츠만 조회 가능. 히어로/소개/경험 섹션은 저장(PUT)
+      //   API만 있고 조회(GET) API가 없어 해당 입력값은 초기 문구를 기본값으로 둡니다.
+      // - 지원자 삭제 API가 명세에 없어 지원자 목록에는 삭제 버튼을 두지 않았습니다.
+      // - 관리자 비밀번호 변경 API가 명세에 없어 해당 버튼을 제거했습니다.
+      // - Admin 전용 로그아웃 API가 명세에 없어 로그아웃은 로컬 토큰 삭제만 수행합니다.
 
-// ── 알려진 API 명세(v1.4) 갭 ──────────────────────────────────────
-// - 11-3/11-7/11-21: 목록 조회 API에 키워드 검색 파라미터가 없어, 검색창은
-//   "현재까지 불러온 페이지" 안에서만 클라이언트 필터링합니다.
-// - 11-11: About(가치) 콘텐츠만 조회 가능. 히어로/소개/경험 섹션은 저장(PUT)
-//   API만 있고 조회(GET) API가 없어 해당 입력값은 초기 문구를 기본값으로 둡니다.
-// - 지원자 삭제 API가 명세에 없어 지원자 목록에는 삭제 버튼을 두지 않았습니다.
-// - 관리자 비밀번호 변경 API가 명세에 없어 해당 버튼을 제거했습니다.
-// - Admin 전용 로그아웃 API가 명세에 없어 로그아웃은 로컬 토큰 삭제만 수행합니다.
+      class ApiError extends Error {
+        constructor(message, status, code) {
+          super(message);
+          this.status = status;
+          this.code = code;
+        }
+      }
 
-class ApiError extends Error {
-  constructor(message, status, code) {
-    super(message);
-    this.status = status;
-    this.code = code;
-  }
-}
+      function esc(str) {
+        return String(str ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
 
-function esc(str) {
-  return String(str ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
+      function formatDateTime(iso) {
+        if (!iso) return "-";
+        return String(iso).replace("T", " ").slice(0, 16);
+      }
 
-function formatDateTime(iso) {
-  if (!iso) return '-';
-  return String(iso).replace('T', ' ').slice(0, 16);
-}
+      function buildQuery(params) {
+        const usp = new URLSearchParams();
+        Object.entries(params || {}).forEach(([k, v]) => {
+          if (v !== undefined && v !== null && v !== "") usp.append(k, v);
+        });
+        const qs = usp.toString();
+        return qs ? `?${qs}` : "";
+      }
 
-function buildQuery(params) {
-  const usp = new URLSearchParams();
-  Object.entries(params || {}).forEach(([k, v]) => {
-    if (v !== undefined && v !== null && v !== '') usp.append(k, v);
-  });
-  const qs = usp.toString();
-  return qs ? `?${qs}` : '';
-}
+      async function apiFetch(
+        path,
+        { method = "GET", body, params, auth = true } = {},
+      ) {
+        const headers = { "Content-Type": "application/json" };
+        if (auth && accessToken)
+          headers["Authorization"] = `Bearer ${accessToken}`;
+        let res;
+        try {
+          res = await fetch(
+            `${API_BASE_URL}${API_PREFIX}${path}${buildQuery(params)}`,
+            {
+              method,
+              headers,
+              body: body !== undefined ? JSON.stringify(body) : undefined,
+            },
+          );
+        } catch (e) {
+          throw new ApiError("서버에 연결할 수 없습니다", 0, "NETWORK_ERROR");
+        }
+        let json = null;
+        try {
+          json = await res.json();
+        } catch (e) {
+          /* 응답 바디 없음 */
+        }
+        if (res.status === 401 && auth) {
+          handleUnauthorized();
+          throw new ApiError(
+            (json && json.message) || "인증이 만료되었습니다",
+            401,
+            json && json.code,
+          );
+        }
+        if (!res.ok) {
+          throw new ApiError(
+            (json && json.message) || `요청에 실패했습니다 (${res.status})`,
+            res.status,
+            json && json.code,
+          );
+        }
+        return json;
+      }
 
-async function apiFetch(path, { method = 'GET', body, params, auth = true } = {}) {
-  const headers = { 'Content-Type': 'application/json' };
-  if (auth && accessToken) headers['Authorization'] = `Bearer ${accessToken}`;
-  let res;
-  try {
-    res = await fetch(`${API_BASE_URL}${API_PREFIX}${path}${buildQuery(params)}`, {
-      method,
-      headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-    });
-  } catch (e) {
-    throw new ApiError('서버에 연결할 수 없습니다', 0, 'NETWORK_ERROR');
-  }
-  let json = null;
-  try { json = await res.json(); } catch (e) { /* 응답 바디 없음 */ }
-  if (res.status === 401 && auth) {
-    handleUnauthorized();
-    throw new ApiError((json && json.message) || '인증이 만료되었습니다', 401, json && json.code);
-  }
-  if (!res.ok) {
-    throw new ApiError((json && json.message) || `요청에 실패했습니다 (${res.status})`, res.status, json && json.code);
-  }
-  return json;
-}
+      function handleUnauthorized() {
+        accessToken = null;
+        refreshToken = null;
+        currentAdmin = null;
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(REFRESH_KEY);
+        localStorage.removeItem(USERNAME_KEY);
+        localStorage.removeItem(ROLE_KEY);
+        document.getElementById("admin-screen").style.display = "none";
+        document.getElementById("login-screen").style.display = "flex";
+        document.getElementById("login-error").textContent =
+          "세션이 만료되었습니다. 다시 로그인해주세요.";
+      }
 
-function handleUnauthorized() {
-  accessToken = null; refreshToken = null; currentAdmin = null;
-  localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(REFRESH_KEY); localStorage.removeItem(USERNAME_KEY); localStorage.removeItem(ROLE_KEY);
-  document.getElementById('admin-screen').style.display = 'none';
-  document.getElementById('login-screen').style.display = 'flex';
-  document.getElementById('login-error').textContent = '세션이 만료되었습니다. 다시 로그인해주세요.';
-}
+      // ── 라벨 매핑 (API enum ↔ 화면 표시 텍스트) ──
+      const roleLabel = { SUPER_ADMIN: "임원진(최고 관리자)", ADMIN: "관리자" };
+      const partLabel = {
+        PLANNING: "기획",
+        DESIGN: "디자인",
+        FRONTEND: "프론트엔드",
+        BACKEND: "백엔드",
+      };
+      const memberRoleLabel = {
+        EXECUTIVE: "임원진",
+        PART_LEADER: "파트장",
+        GENERAL: "멤버",
+      };
+      const memberRoleClass = {
+        EXECUTIVE: "badge-green",
+        PART_LEADER: "badge-blue",
+        GENERAL: "badge-gray",
+      };
+      const appStatusLabel = {
+        REVIEWING: "검토 중",
+        PASSED: "합격",
+        FAILED: "불합격",
+        WAITING: "대기",
+      };
+      const appStatusClass = {
+        REVIEWING: "badge-blue",
+        PASSED: "badge-green",
+        FAILED: "badge-red",
+        WAITING: "badge-yellow",
+      };
+      const appActionToast = {
+        PASSED: "합격 처리되었습니다",
+        FAILED: "불합격 처리되었습니다",
+        WAITING: "대기 처리되었습니다",
+        REVIEWING: "검토 중으로 변경되었습니다",
+      };
+      const postTypeLabel = { POST: "창업정보", RECRUITMENT: "팀원구인" };
+      const postTypeStyle = {
+        POST: "background:rgba(59,130,246,0.12);color:#93c5fd;",
+        RECRUITMENT: "background:rgba(34,197,94,0.12);color:#86efac;",
+      };
 
-// ── 라벨 매핑 (API enum ↔ 화면 표시 텍스트) ──
-const roleLabel = { SUPER_ADMIN: '임원진(최고 관리자)', ADMIN: '관리자' };
-const partLabel = { PLANNING: '기획', DESIGN: '디자인', FRONTEND: '프론트엔드', BACKEND: '백엔드' };
-const memberRoleLabel = { EXECUTIVE: '임원진', PART_LEADER: '파트장', GENERAL: '멤버' };
-const memberRoleClass = { EXECUTIVE: 'badge-green', PART_LEADER: 'badge-blue', GENERAL: 'badge-gray' };
-const appStatusLabel = { REVIEWING: '검토 중', PASSED: '합격', FAILED: '불합격', WAITING: '대기' };
-const appStatusClass = { REVIEWING: 'badge-blue', PASSED: 'badge-green', FAILED: 'badge-red', WAITING: 'badge-yellow' };
-const appActionToast = { PASSED: '합격 처리되었습니다', FAILED: '불합격 처리되었습니다', WAITING: '대기 처리되었습니다', REVIEWING: '검토 중으로 변경되었습니다' };
-const postTypeLabel = { POST: '창업정보', RECRUITMENT: '팀원구인' };
-const postTypeStyle = { POST: 'background:rgba(59,130,246,0.12);color:#93c5fd;', RECRUITMENT: 'background:rgba(34,197,94,0.12);color:#86efac;' };
+      // ── Login (11-1) ──
+      async function tryLogin() {
+        const id = document.getElementById("login-id").value.trim();
+        const pw = document.getElementById("login-pw").value;
+        const idEl = document.getElementById("login-id");
+        const pwEl = document.getElementById("login-pw");
+        const errEl = document.getElementById("login-error");
+        errEl.textContent = "";
+        idEl.classList.remove("error");
+        pwEl.classList.remove("error");
+        if (!id || !pw) {
+          errEl.textContent = "아이디와 비밀번호를 입력해주세요";
+          idEl.classList.add("error");
+          pwEl.classList.add("error");
+          return;
+        }
+        try {
+          const res = await apiFetch("/auth/login", {
+            method: "POST",
+            auth: false,
+            body: { loginId: id, password: pw },
+          });
+          accessToken = res.data.accessToken;
+          localStorage.setItem(TOKEN_KEY, accessToken);
+          localStorage.setItem(USERNAME_KEY, id);
+          localStorage.setItem(ROLE_KEY, res.data.role);
+          await resolveCurrentAdmin(id, res.data.role);
+          document.getElementById("login-screen").style.display = "none";
+          document.getElementById("admin-screen").style.display = "block";
+          document.getElementById("login-id").value = "";
+          document.getElementById("login-pw").value = "";
+          await sectionLoaders.applicants();
+        } catch (err) {
+          errEl.textContent =
+            err.message || "아이디 또는 비밀번호가 올바르지 않습니다";
+          idEl.classList.add("error");
+          pwEl.classList.add("error");
+        }
+      }
 
-// ── Login (11-1) ──
-async function tryLogin() {
-  const id = document.getElementById('login-id').value.trim();
-  const pw = document.getElementById('login-pw').value;
-  const idEl = document.getElementById('login-id');
-  const pwEl = document.getElementById('login-pw');
-  const errEl = document.getElementById('login-error');
-  errEl.textContent = '';
-  idEl.classList.remove('error'); pwEl.classList.remove('error');
-  if (!id || !pw) {
-    errEl.textContent = '아이디와 비밀번호를 입력해주세요';
-    idEl.classList.add('error'); pwEl.classList.add('error');
-    return;
-  }
-  try {
-    const res = await apiFetch('/auth/login', { method: 'POST', auth: false, body: { loginId: id, password: pw } });
-    accessToken = res.data.accessToken;
-    localStorage.setItem(TOKEN_KEY, accessToken);
-    localStorage.setItem(USERNAME_KEY, id);
-    localStorage.setItem(ROLE_KEY, res.data.role);
-    await resolveCurrentAdmin(id, res.data.role);
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('admin-screen').style.display = 'block';
-    document.getElementById('login-id').value = '';
-    document.getElementById('login-pw').value = '';
-    await sectionLoaders.applicants();
-  } catch (err) {
-    errEl.textContent = err.message || '아이디 또는 비밀번호가 올바르지 않습니다';
-    idEl.classList.add('error'); pwEl.classList.add('error');
-  }
-}
+      ["login-id", "login-pw"].forEach((id) => {
+        document.getElementById(id).addEventListener("keydown", (e) => {
+          if (e.key === "Enter") tryLogin();
+        });
+      });
 
-['login-id','login-pw'].forEach(id => {
-  document.getElementById(id).addEventListener('keydown', e => { if (e.key === 'Enter') tryLogin(); });
-});
+      // 로그인 응답에는 role은 포함되지만 이름(name)은 없어, 로그인한 계정을
+      // 11-26 관리자 계정 목록에서 찾아 화면 표시에 사용합니다. 계정 목록 조회가
+      // 실패하는 경우에도 로그인 응답의 role은 신뢰할 수 있으므로 fallback으로 사용합니다.
+      async function resolveCurrentAdmin(username, loginRole) {
+        try {
+          const res = await apiFetch("/admin/accounts");
+          const account = (res.data || []).find((a) => a.loginId === username);
+          currentAdmin = account || {
+            name: username,
+            loginId: username,
+            role: loginRole || "ADMIN",
+          };
+        } catch (e) {
+          currentAdmin = {
+            name: username,
+            loginId: username,
+            role: loginRole || "ADMIN",
+          };
+        }
+        document.getElementById("user-name").textContent = currentAdmin.name;
+        document.getElementById("user-role").textContent =
+          roleLabel[currentAdmin.role] || currentAdmin.role;
+        document.getElementById("user-avatar").textContent =
+          currentAdmin.name.slice(0, 1) + (currentAdmin.name.slice(1, 2) || "");
+        applyRolePermissions();
+      }
 
-// 로그인 응답에는 role은 포함되지만 이름(name)은 없어, 로그인한 계정을
-// 11-26 관리자 계정 목록에서 찾아 화면 표시에 사용합니다. 계정 목록 조회가
-// 실패하는 경우에도 로그인 응답의 role은 신뢰할 수 있으므로 fallback으로 사용합니다.
-async function resolveCurrentAdmin(username, loginRole) {
-  try {
-    const res = await apiFetch('/admin/accounts');
-    const account = (res.data || []).find(a => a.loginId === username);
-    currentAdmin = account || { name: username, loginId: username, role: loginRole || 'ADMIN' };
-  } catch (e) {
-    currentAdmin = { name: username, loginId: username, role: loginRole || 'ADMIN' };
-  }
-  document.getElementById('user-name').textContent = currentAdmin.name;
-  document.getElementById('user-role').textContent = roleLabel[currentAdmin.role] || currentAdmin.role;
-  document.getElementById('user-avatar').textContent = currentAdmin.name.slice(0,1) + (currentAdmin.name.slice(1,2) || '');
-  applyRolePermissions();
-}
+      function applyRolePermissions() {
+        const isSuper = currentAdmin && currentAdmin.role === "SUPER_ADMIN";
+        document.querySelectorAll(".super-admin-only").forEach((el) => {
+          el.style.display = isSuper ? "" : "none";
+        });
+      }
 
-function applyRolePermissions() {
-  const isSuper = currentAdmin && currentAdmin.role === 'SUPER_ADMIN';
-  document.querySelectorAll('.super-admin-only').forEach(el => { el.style.display = isSuper ? '' : 'none'; });
-}
+      function logout() {
+        accessToken = null;
+        refreshToken = null;
+        currentAdmin = null;
+        localStorage.removeItem(TOKEN_KEY);
+        localStorage.removeItem(REFRESH_KEY);
+        localStorage.removeItem(USERNAME_KEY);
+        localStorage.removeItem(ROLE_KEY);
+        document.getElementById("admin-screen").style.display = "none";
+        document.getElementById("login-screen").style.display = "flex";
+        document.getElementById("login-id").value = "";
+        document.getElementById("login-pw").value = "";
+        document.getElementById("login-error").textContent = "";
+      }
 
-function logout() {
-  accessToken = null; refreshToken = null; currentAdmin = null;
-  localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(REFRESH_KEY); localStorage.removeItem(USERNAME_KEY); localStorage.removeItem(ROLE_KEY);
-  document.getElementById('admin-screen').style.display = 'none';
-  document.getElementById('login-screen').style.display = 'flex';
-  document.getElementById('login-id').value = '';
-  document.getElementById('login-pw').value = '';
-  document.getElementById('login-error').textContent = '';
-}
+      // ── Nav ──
+      const pageTitles = {
+        applicants: "지원자 관리",
+        members: "멤버 관리",
+        content: "페이지 편집",
+        faq: "FAQ 편집",
+        community: "게시글 관리",
+        recruit: "모집 설정",
+        admins: "관리자 설정",
+      };
+      const sectionLoaders = {
+        applicants: async () => {
+          await Promise.all([loadApplicantStats(), loadApplicants(true)]);
+        },
+        members: async () => {
+          await Promise.all([loadMemberStats(), loadMembers(true)]);
+        },
+        content: loadContent,
+        faq: loadFaqs,
+        community: async () => {
+          await Promise.all([loadPostStats(), loadPosts(true)]);
+        },
+        recruit: loadRecruitSettings,
+        admins: loadAdmins,
+      };
+      function nav(key, el) {
+        document
+          .querySelectorAll(".sec")
+          .forEach((s) => s.classList.remove("active"));
+        document
+          .querySelectorAll(".nav-item")
+          .forEach((n) => n.classList.remove("active"));
+        document.getElementById("sec-" + key).classList.add("active");
+        el.classList.add("active");
+        document.getElementById("page-title").textContent = pageTitles[key];
+        const loader = sectionLoaders[key];
+        if (loader) loader();
+      }
+      function switchTab(tab, el) {
+        document
+          .querySelectorAll(".tab-content")
+          .forEach((t) => t.classList.remove("active"));
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.remove("active"));
+        document.getElementById("ct-" + tab).classList.add("active");
+        el.classList.add("active");
+      }
 
-// ── Nav ──
-const pageTitles = {applicants:'지원자 관리',members:'멤버 관리',content:'페이지 편집',faq:'FAQ 편집',community:'게시글 관리',recruit:'모집 설정',admins:'관리자 설정'};
-const sectionLoaders = {
-  applicants: async () => { await Promise.all([loadApplicantStats(), loadApplicants(true)]); },
-  members: async () => { await Promise.all([loadMemberStats(), loadMembers(true)]); },
-  content: loadContent,
-  faq: loadFaqs,
-  community: async () => { await Promise.all([loadPostStats(), loadPosts(true)]); },
-  recruit: loadRecruitSettings,
-  admins: loadAdmins,
-};
-function nav(key, el) {
-  document.querySelectorAll('.sec').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  document.getElementById('sec-' + key).classList.add('active');
-  el.classList.add('active');
-  document.getElementById('page-title').textContent = pageTitles[key];
-  const loader = sectionLoaders[key];
-  if (loader) loader();
-}
-function switchTab(tab, el) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('ct-' + tab).classList.add('active');
-  el.classList.add('active');
-}
+      // ════════════════════════════════════════════════════════════════
+      // 지원자 관리 (11-2, 11-3, 11-4, 11-5)
+      // ════════════════════════════════════════════════════════════════
+      let applicants = [];
+      let appFilter = "all";
+      let appPage = 0;
+      const APP_PAGE_SIZE = 20;
+      let appHasNext = false;
 
-// ════════════════════════════════════════════════════════════════
-// 지원자 관리 (11-2, 11-3, 11-4, 11-5)
-// ════════════════════════════════════════════════════════════════
-let applicants = [];
-let appFilter = 'all';
-let appPage = 0;
-const APP_PAGE_SIZE = 20;
-let appHasNext = false;
+      async function loadApplicantStats() {
+        try {
+          const res = await apiFetch("/admin/applicants/stats");
+          const s = res.data;
+          document.getElementById("app-total").textContent = s.total;
+          document.getElementById("app-total-sub").textContent =
+            `이번 기수 ${s.currentGeneration}명`;
+          document.getElementById("app-new").textContent = s.reviewing;
+          document.getElementById("app-pass").textContent = s.passed;
+          document.getElementById("app-fail").textContent = s.failed;
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
 
-async function loadApplicantStats() {
-  try {
-    const res = await apiFetch('/admin/applicants/stats');
-    const s = res.data;
-    document.getElementById('app-total').textContent = s.total;
-    document.getElementById('app-total-sub').textContent = `이번 기수 ${s.currentGeneration}명`;
-    document.getElementById('app-new').textContent = s.reviewing;
-    document.getElementById('app-pass').textContent = s.passed;
-    document.getElementById('app-fail').textContent = s.failed;
-  } catch (err) { toast(err.message, true); }
-}
+      async function loadApplicants(reset) {
+        if (reset) {
+          appPage = 0;
+          applicants = [];
+        }
+        const tb = document.getElementById("app-body");
+        if (reset)
+          tb.innerHTML = `<tr><td colspan="7" class="empty">불러오는 중...</td></tr>`;
+        try {
+          const res = await apiFetch("/admin/applicants", {
+            params: {
+              status: appFilter === "all" ? undefined : appFilter,
+              page: appPage,
+              size: APP_PAGE_SIZE,
+            },
+          });
+          applicants = reset
+            ? res.data.applicants
+            : applicants.concat(res.data.applicants);
+          appHasNext = res.data.hasNext;
+          renderApplicants();
+        } catch (err) {
+          tb.innerHTML = `<tr><td colspan="7" class="empty">${esc(err.message)}</td></tr>`;
+        }
+      }
+      function loadMoreApplicants() {
+        appPage += 1;
+        loadApplicants(false);
+      }
 
-async function loadApplicants(reset) {
-  if (reset) { appPage = 0; applicants = []; }
-  const tb = document.getElementById('app-body');
-  if (reset) tb.innerHTML = `<tr><td colspan="7" class="empty">불러오는 중...</td></tr>`;
-  try {
-    const res = await apiFetch('/admin/applicants', { params: { status: appFilter === 'all' ? undefined : appFilter, page: appPage, size: APP_PAGE_SIZE } });
-    applicants = reset ? res.data.applicants : applicants.concat(res.data.applicants);
-    appHasNext = res.data.hasNext;
-    renderApplicants();
-  } catch (err) {
-    tb.innerHTML = `<tr><td colspan="7" class="empty">${esc(err.message)}</td></tr>`;
-  }
-}
-function loadMoreApplicants() { appPage += 1; loadApplicants(false); }
-
-function renderApplicants() {
-  const q = (document.getElementById('app-search').value || '').toLowerCase();
-  const list = applicants.filter(a => !q || a.name.toLowerCase().includes(q) || a.department.toLowerCase().includes(q));
-  const tb = document.getElementById('app-body');
-  tb.innerHTML = (!list.length ? `<tr><td colspan="7" class="empty">해당하는 지원자가 없습니다</td></tr>` :
-    list.map(a=>`<tr>
+      function renderApplicants() {
+        const q = (
+          document.getElementById("app-search").value || ""
+        ).toLowerCase();
+        const list = applicants.filter(
+          (a) =>
+            !q ||
+            a.name.toLowerCase().includes(q) ||
+            a.department.toLowerCase().includes(q),
+        );
+        const tb = document.getElementById("app-body");
+        tb.innerHTML =
+          (!list.length
+            ? `<tr><td colspan="7" class="empty">해당하는 지원자가 없습니다</td></tr>`
+            : list
+                .map(
+                  (a) => `<tr>
       <td>${esc(a.name)}</td><td class="cell-muted">${esc(a.department)}</td><td>${partLabel[a.part] || esc(a.part)}</td><td class="cell-muted">${esc(a.studentId)}</td>
       <td><span class="badge ${appStatusClass[a.status]}">${appStatusLabel[a.status] || esc(a.status)}</span></td>
       <td class="cell-muted">${formatDateTime(a.appliedAt)}</td>
@@ -745,31 +1873,46 @@ function renderApplicants() {
         <button class="btn btn-sm" onclick="openApplicantDetail(${a.applicantId})">상세</button>
         <button class="btn btn-sm" onclick="setAppStatus(${a.applicantId},'PASSED')">합격</button>
         <button class="btn btn-sm" onclick="setAppStatus(${a.applicantId},'FAILED')">불합격</button>
-      </td></tr>`).join(''))
-    + (appHasNext ? `<tr class="load-more-row"><td colspan="7"><button class="btn btn-sm" onclick="loadMoreApplicants()">더 보기</button></td></tr>` : '');
-}
-function setAppFilter(f,btn) { appFilter=f; document.querySelectorAll('#sec-applicants .filter-btn').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); loadApplicants(true); }
+      </td></tr>`,
+                )
+                .join("")) +
+          (appHasNext
+            ? `<tr class="load-more-row"><td colspan="7"><button class="btn btn-sm" onclick="loadMoreApplicants()">더 보기</button></td></tr>`
+            : "");
+      }
+      function setAppFilter(f, btn) {
+        appFilter = f;
+        document
+          .querySelectorAll("#sec-applicants .filter-btn")
+          .forEach((b) => b.classList.remove("on"));
+        btn.classList.add("on");
+        loadApplicants(true);
+      }
 
-async function openApplicantDetail(id) {
-  document.getElementById('applicant-detail-body').innerHTML = `<div class="empty">불러오는 중...</div>`;
-  document.getElementById('applicant-modal').classList.add('show');
-  try {
-    const res = await apiFetch(`/admin/applicants/${id}`);
-    renderApplicantDetail(res.data);
-  } catch (err) {
-    document.getElementById('applicant-detail-body').innerHTML = `<div class="empty">${esc(err.message)}</div>`;
-  }
-}
-function closeApplicantModal() { document.getElementById('applicant-modal').classList.remove('show'); }
+      async function openApplicantDetail(id) {
+        document.getElementById("applicant-detail-body").innerHTML =
+          `<div class="empty">불러오는 중...</div>`;
+        document.getElementById("applicant-modal").classList.add("show");
+        try {
+          const res = await apiFetch(`/admin/applicants/${id}`);
+          renderApplicantDetail(res.data);
+        } catch (err) {
+          document.getElementById("applicant-detail-body").innerHTML =
+            `<div class="empty">${esc(err.message)}</div>`;
+        }
+      }
+      function closeApplicantModal() {
+        document.getElementById("applicant-modal").classList.remove("show");
+      }
 
-function renderApplicantDetail(a) {
-  const isSafeUrl = /^https?:\/\//i.test(a.portfolioUrl || '');
-  const portfolio = a.portfolioUrl
-    ? (isSafeUrl
-        ? `<a href="${esc(a.portfolioUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="ti ti-external-link"></i> 포트폴리오 열기</a>`
-        : esc(a.portfolioUrl))
-    : `<span class="cell-muted">제출된 포트폴리오 없음</span>`;
-  document.getElementById('applicant-detail-body').innerHTML = `
+      function renderApplicantDetail(a) {
+        const isSafeUrl = /^https?:\/\//i.test(a.portfolioUrl || "");
+        const portfolio = a.portfolioUrl
+          ? isSafeUrl
+            ? `<a href="${esc(a.portfolioUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm"><i class="ti ti-external-link"></i> 포트폴리오 열기</a>`
+            : esc(a.portfolioUrl)
+          : `<span class="cell-muted">제출된 포트폴리오 없음</span>`;
+        document.getElementById("applicant-detail-body").innerHTML = `
     <div class="two-col" style="margin-bottom:0.5rem">
       <div class="detail-block"><div class="detail-label">이름</div><div class="detail-value">${esc(a.name)}</div></div>
       <div class="detail-block"><div class="detail-label">상태</div><div class="detail-value"><span class="badge ${appStatusClass[a.status]}">${appStatusLabel[a.status] || esc(a.status)}</span></div></div>
@@ -790,437 +1933,637 @@ function renderApplicantDetail(a) {
       <button class="btn btn-sm" onclick="setAppStatus(${a.applicantId},'WAITING')">대기로 전환</button>
       <button class="btn btn-sm" onclick="setAppStatus(${a.applicantId},'REVIEWING')">검토 중으로 되돌리기</button>
     </div>`;
-  document.getElementById('applicant-modal').dataset.id = a.applicantId;
-}
+        document.getElementById("applicant-modal").dataset.id = a.applicantId;
+      }
 
-async function setAppStatus(id, status) {
-  try {
-    await apiFetch(`/admin/applicants/${id}/status`, { method: 'PATCH', body: { status } });
-    toast(appActionToast[status] || '상태가 변경되었습니다');
-    await loadApplicantStats();
-    await loadApplicants(true);
-    const modal = document.getElementById('applicant-modal');
-    if (modal.classList.contains('show') && Number(modal.dataset.id) === id) {
-      const res = await apiFetch(`/admin/applicants/${id}`);
-      renderApplicantDetail(res.data);
-    }
-  } catch (err) { toast(err.message, true); }
-}
+      async function setAppStatus(id, status) {
+        try {
+          await apiFetch(`/admin/applicants/${id}/status`, {
+            method: "PATCH",
+            body: { status },
+          });
+          toast(appActionToast[status] || "상태가 변경되었습니다");
+          await loadApplicantStats();
+          await loadApplicants(true);
+          const modal = document.getElementById("applicant-modal");
+          if (
+            modal.classList.contains("show") &&
+            Number(modal.dataset.id) === id
+          ) {
+            const res = await apiFetch(`/admin/applicants/${id}`);
+            renderApplicantDetail(res.data);
+          }
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
 
-// ════════════════════════════════════════════════════════════════
-// 멤버 관리 (11-6 ~ 11-10)
-// ════════════════════════════════════════════════════════════════
-let members = [];
-let memPage = 0;
-const MEM_PAGE_SIZE = 20;
-let memHasNext = false;
-let memberModalMode = 'add';
-let memberModalId = null;
+      // ════════════════════════════════════════════════════════════════
+      // 멤버 관리 (11-6 ~ 11-10)
+      // ════════════════════════════════════════════════════════════════
+      let members = [];
+      let memPage = 0;
+      const MEM_PAGE_SIZE = 20;
+      let memHasNext = false;
+      let memberModalMode = "add";
+      let memberModalId = null;
 
-async function loadMemberStats() {
-  try {
-    const res = await apiFetch('/admin/members/stats');
-    const s = res.data;
-    document.getElementById('mem-total').textContent = s.total;
-    document.getElementById('mem-exec').textContent = s.executive;
-    document.getElementById('mem-lead').textContent = s.partLeader;
-    document.getElementById('mem-gen').textContent = s.general;
-  } catch (err) { toast(err.message, true); }
-}
-async function loadMembers(reset) {
-  if (reset) { memPage = 0; members = []; }
-  const tb = document.getElementById('mem-body');
-  if (reset) tb.innerHTML = `<tr><td colspan="6" class="empty">불러오는 중...</td></tr>`;
-  try {
-    const res = await apiFetch('/admin/members', { params: { page: memPage, size: MEM_PAGE_SIZE } });
-    members = reset ? res.data.members : members.concat(res.data.members);
-    memHasNext = res.data.hasNext;
-    renderMembers();
-  } catch (err) {
-    tb.innerHTML = `<tr><td colspan="6" class="empty">${esc(err.message)}</td></tr>`;
-  }
-}
-function loadMoreMembers() { memPage += 1; loadMembers(false); }
+      async function loadMemberStats() {
+        try {
+          const res = await apiFetch("/admin/members/stats");
+          const s = res.data;
+          document.getElementById("mem-total").textContent = s.total;
+          document.getElementById("mem-exec").textContent = s.executive;
+          document.getElementById("mem-lead").textContent = s.partLeader;
+          document.getElementById("mem-gen").textContent = s.general;
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+      async function loadMembers(reset) {
+        if (reset) {
+          memPage = 0;
+          members = [];
+        }
+        const tb = document.getElementById("mem-body");
+        if (reset)
+          tb.innerHTML = `<tr><td colspan="6" class="empty">불러오는 중...</td></tr>`;
+        try {
+          const res = await apiFetch("/admin/members", {
+            params: { page: memPage, size: MEM_PAGE_SIZE },
+          });
+          members = reset ? res.data.members : members.concat(res.data.members);
+          memHasNext = res.data.hasNext;
+          renderMembers();
+        } catch (err) {
+          tb.innerHTML = `<tr><td colspan="6" class="empty">${esc(err.message)}</td></tr>`;
+        }
+      }
+      function loadMoreMembers() {
+        memPage += 1;
+        loadMembers(false);
+      }
 
-function renderMembers() {
-  const q = (document.getElementById('mem-search').value || '').toLowerCase();
-  const list = members.filter(m => !q || m.name.toLowerCase().includes(q));
-  const tb = document.getElementById('mem-body');
-  tb.innerHTML = (!list.length ? `<tr><td colspan="6" class="empty">멤버가 없습니다</td></tr>` :
-    list.map(m=>`<tr>
+      function renderMembers() {
+        const q = (
+          document.getElementById("mem-search").value || ""
+        ).toLowerCase();
+        const list = members.filter(
+          (m) => !q || m.name.toLowerCase().includes(q),
+        );
+        const tb = document.getElementById("mem-body");
+        tb.innerHTML =
+          (!list.length
+            ? `<tr><td colspan="6" class="empty">멤버가 없습니다</td></tr>`
+            : list
+                .map(
+                  (m) => `<tr>
       <td>${esc(m.name)}</td><td class="cell-muted">${esc(m.department)}</td><td>${partLabel[m.part] || esc(m.part)}</td>
       <td><span class="badge ${memberRoleClass[m.role]}">${memberRoleLabel[m.role] || esc(m.role)}</span></td>
       <td class="cell-muted">${m.generation}기</td>
       <td><button class="btn btn-sm" onclick="openMemberModal('edit',${m.memberId})">편집</button> <button class="btn btn-sm btn-danger" onclick="confirmDelete('member',${m.memberId},'${esc(m.name)} 멤버를 삭제하시겠습니까?')">삭제</button>
-      </td></tr>`).join(''))
-    + (memHasNext ? `<tr class="load-more-row"><td colspan="6"><button class="btn btn-sm" onclick="loadMoreMembers()">더 보기</button></td></tr>` : '');
-}
+      </td></tr>`,
+                )
+                .join("")) +
+          (memHasNext
+            ? `<tr class="load-more-row"><td colspan="6"><button class="btn btn-sm" onclick="loadMoreMembers()">더 보기</button></td></tr>`
+            : "");
+      }
 
-function openMemberModal(mode, id) {
-  memberModalMode = mode;
-  memberModalId = id || null;
-  document.getElementById('member-modal-title').textContent = mode === 'add' ? '멤버 추가' : '멤버 편집';
-  if (mode === 'edit') {
-    const m = members.find(x => x.memberId === id);
-    if (!m) return;
-    document.getElementById('mem-form-name').value = m.name;
-    document.getElementById('mem-form-dept').value = m.department;
-    document.getElementById('mem-form-gen').value = m.generation;
-    document.getElementById('mem-form-part').value = m.part;
-    document.getElementById('mem-form-role').value = m.role;
-  } else {
-    document.getElementById('mem-form-name').value = '';
-    document.getElementById('mem-form-dept').value = '';
-    document.getElementById('mem-form-gen').value = '';
-    document.getElementById('mem-form-part').value = 'PLANNING';
-    document.getElementById('mem-form-role').value = 'GENERAL';
-  }
-  document.getElementById('member-modal').classList.add('show');
-}
-function closeMemberModal() { document.getElementById('member-modal').classList.remove('show'); }
+      function openMemberModal(mode, id) {
+        memberModalMode = mode;
+        memberModalId = id || null;
+        document.getElementById("member-modal-title").textContent =
+          mode === "add" ? "멤버 추가" : "멤버 편집";
+        if (mode === "edit") {
+          const m = members.find((x) => x.memberId === id);
+          if (!m) return;
+          document.getElementById("mem-form-name").value = m.name;
+          document.getElementById("mem-form-dept").value = m.department;
+          document.getElementById("mem-form-gen").value = m.generation;
+          document.getElementById("mem-form-part").value = m.part;
+          document.getElementById("mem-form-role").value = m.role;
+        } else {
+          document.getElementById("mem-form-name").value = "";
+          document.getElementById("mem-form-dept").value = "";
+          document.getElementById("mem-form-gen").value = "";
+          document.getElementById("mem-form-part").value = "PLANNING";
+          document.getElementById("mem-form-role").value = "GENERAL";
+        }
+        document.getElementById("member-modal").classList.add("show");
+      }
+      function closeMemberModal() {
+        document.getElementById("member-modal").classList.remove("show");
+      }
 
-async function submitMemberForm() {
-  const body = {
-    name: document.getElementById('mem-form-name').value.trim(),
-    department: document.getElementById('mem-form-dept').value.trim(),
-    part: document.getElementById('mem-form-part').value,
-    role: document.getElementById('mem-form-role').value,
-    generation: Number(document.getElementById('mem-form-gen').value),
-  };
-  if (!body.name || !body.department || !body.generation) { toast('필수 항목을 입력해주세요', true); return; }
-  try {
-    if (memberModalMode === 'add') {
-      await apiFetch('/admin/members', { method: 'POST', body });
-      toast('멤버가 추가되었습니다');
-    } else {
-      await apiFetch(`/admin/members/${memberModalId}`, { method: 'PUT', body });
-      toast('멤버 정보가 수정되었습니다');
-    }
-    closeMemberModal();
-    await Promise.all([loadMemberStats(), loadMembers(true)]);
-  } catch (err) { toast(err.message, true); }
-}
-async function deleteMemberConfirmed(id) {
-  try {
-    await apiFetch(`/admin/members/${id}`, { method: 'DELETE' });
-    toast('삭제되었습니다', true);
-    await Promise.all([loadMemberStats(), loadMembers(true)]);
-  } catch (err) { toast(err.message, true); }
-}
+      async function submitMemberForm() {
+        const body = {
+          name: document.getElementById("mem-form-name").value.trim(),
+          department: document.getElementById("mem-form-dept").value.trim(),
+          part: document.getElementById("mem-form-part").value,
+          role: document.getElementById("mem-form-role").value,
+          generation: Number(document.getElementById("mem-form-gen").value),
+        };
+        if (!body.name || !body.department || !body.generation) {
+          toast("필수 항목을 입력해주세요", true);
+          return;
+        }
+        try {
+          if (memberModalMode === "add") {
+            await apiFetch("/admin/members", { method: "POST", body });
+            toast("멤버가 추가되었습니다");
+          } else {
+            await apiFetch(`/admin/members/${memberModalId}`, {
+              method: "PUT",
+              body,
+            });
+            toast("멤버 정보가 수정되었습니다");
+          }
+          closeMemberModal();
+          await Promise.all([loadMemberStats(), loadMembers(true)]);
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+      async function deleteMemberConfirmed(id) {
+        try {
+          await apiFetch(`/admin/members/${id}`, { method: "DELETE" });
+          toast("삭제되었습니다", true);
+          await Promise.all([loadMemberStats(), loadMembers(true)]);
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
 
-// ════════════════════════════════════════════════════════════════
-// 페이지 편집 (11-11 ~ 11-15)
-// ════════════════════════════════════════════════════════════════
-async function loadContent() {
-  try {
-    const res = await apiFetch('/admin/content/about');
-    const values = (res.data && res.data.coreValues) || [];
-    if (values[0]) { document.getElementById('value1-title').value = values[0].title; document.getElementById('value1-desc').value = values[0].description; }
-    if (values[1]) { document.getElementById('value2-title').value = values[1].title; document.getElementById('value2-desc').value = values[1].description; }
-    if (values[2]) { document.getElementById('value3-title').value = values[2].title; document.getElementById('value3-desc').value = values[2].description; }
-  } catch (err) { toast(err.message, true); }
-}
-async function saveHero() {
-  try {
-    await apiFetch('/admin/content/hero', { method: 'PUT', body: {
-      mainTitle: document.getElementById('hero-title').value,
-      subTitle: document.getElementById('hero-subtitle').value,
-      ctaText: document.getElementById('hero-cta').value,
-    }});
-    toast('히어로 섹션이 저장되었습니다');
-  } catch (err) { toast(err.message, true); }
-}
-async function saveAboutIntro() {
-  try {
-    await apiFetch('/admin/content/about/intro', { method: 'PUT', body: {
-      sectionLabel: document.getElementById('about-label').value,
-      title: document.getElementById('about-title').value,
-      body: document.getElementById('about-body').value,
-    }});
-    toast('소개 섹션이 저장되었습니다');
-  } catch (err) { toast(err.message, true); }
-}
-async function saveValues() {
-  try {
-    await apiFetch('/admin/content/about/values', { method: 'PUT', body: {
-      values: [
-        { title: document.getElementById('value1-title').value, description: document.getElementById('value1-desc').value },
-        { title: document.getElementById('value2-title').value, description: document.getElementById('value2-desc').value },
-        { title: document.getElementById('value3-title').value, description: document.getElementById('value3-desc').value },
-      ],
-    }});
-    toast('가치 섹션이 저장되었습니다');
-  } catch (err) { toast(err.message, true); }
-}
-async function saveExperience() {
-  try {
-    await apiFetch('/admin/content/about/experience', { method: 'PUT', body: {
-      sectionLabel: document.getElementById('exp-label').value,
-      title: document.getElementById('exp-title').value,
-      items: [
-        { title: document.getElementById('exp1-title').value, description: document.getElementById('exp1-desc').value },
-        { title: document.getElementById('exp2-title').value, description: document.getElementById('exp2-desc').value },
-        { title: document.getElementById('exp3-title').value, description: document.getElementById('exp3-desc').value },
-      ],
-    }});
-    toast('경험 섹션이 저장되었습니다');
-  } catch (err) { toast(err.message, true); }
-}
+      // ════════════════════════════════════════════════════════════════
+      // 페이지 편집 (11-11 ~ 11-15)
+      // ════════════════════════════════════════════════════════════════
+      async function loadContent() {
+        try {
+          const res = await apiFetch("/admin/content/about");
+          const values = (res.data && res.data.coreValues) || [];
+          if (values[0]) {
+            document.getElementById("value1-title").value = values[0].title;
+            document.getElementById("value1-desc").value =
+              values[0].description;
+          }
+          if (values[1]) {
+            document.getElementById("value2-title").value = values[1].title;
+            document.getElementById("value2-desc").value =
+              values[1].description;
+          }
+          if (values[2]) {
+            document.getElementById("value3-title").value = values[2].title;
+            document.getElementById("value3-desc").value =
+              values[2].description;
+          }
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+      async function saveHero() {
+        try {
+          await apiFetch("/admin/content/hero", {
+            method: "PUT",
+            body: {
+              mainTitle: document.getElementById("hero-title").value,
+              subTitle: document.getElementById("hero-subtitle").value,
+              ctaText: document.getElementById("hero-cta").value,
+            },
+          });
+          toast("히어로 섹션이 저장되었습니다");
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+      async function saveAboutIntro() {
+        try {
+          await apiFetch("/admin/content/about/intro", {
+            method: "PUT",
+            body: {
+              sectionLabel: document.getElementById("about-label").value,
+              title: document.getElementById("about-title").value,
+              body: document.getElementById("about-body").value,
+            },
+          });
+          toast("소개 섹션이 저장되었습니다");
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+      async function saveValues() {
+        try {
+          await apiFetch("/admin/content/about/values", {
+            method: "PUT",
+            body: {
+              values: [
+                {
+                  title: document.getElementById("value1-title").value,
+                  description: document.getElementById("value1-desc").value,
+                },
+                {
+                  title: document.getElementById("value2-title").value,
+                  description: document.getElementById("value2-desc").value,
+                },
+                {
+                  title: document.getElementById("value3-title").value,
+                  description: document.getElementById("value3-desc").value,
+                },
+              ],
+            },
+          });
+          toast("가치 섹션이 저장되었습니다");
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+      async function saveExperience() {
+        try {
+          await apiFetch("/admin/content/about/experience", {
+            method: "PUT",
+            body: {
+              sectionLabel: document.getElementById("exp-label").value,
+              title: document.getElementById("exp-title").value,
+              items: [
+                {
+                  title: document.getElementById("exp1-title").value,
+                  description: document.getElementById("exp1-desc").value,
+                },
+                {
+                  title: document.getElementById("exp2-title").value,
+                  description: document.getElementById("exp2-desc").value,
+                },
+                {
+                  title: document.getElementById("exp3-title").value,
+                  description: document.getElementById("exp3-desc").value,
+                },
+              ],
+            },
+          });
+          toast("경험 섹션이 저장되었습니다");
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
 
-// ════════════════════════════════════════════════════════════════
-// FAQ 편집 (11-16 ~ 11-19)
-// ════════════════════════════════════════════════════════════════
-let faqs = [];
-let faqModalMode = 'add';
-let faqModalId = null;
+      // ════════════════════════════════════════════════════════════════
+      // FAQ 편집 (11-16 ~ 11-19)
+      // ════════════════════════════════════════════════════════════════
+      let faqs = [];
+      let faqModalMode = "add";
+      let faqModalId = null;
 
-async function loadFaqs() {
-  const tb = document.getElementById('faq-body');
-  tb.innerHTML = `<tr><td colspan="3" class="empty">불러오는 중...</td></tr>`;
-  try {
-    const res = await apiFetch('/admin/faqs');
-    faqs = res.data || [];
-    renderFaq();
-  } catch (err) {
-    tb.innerHTML = `<tr><td colspan="3" class="empty">${esc(err.message)}</td></tr>`;
-  }
-}
-function renderFaq() {
-  const tb = document.getElementById('faq-body');
-  tb.innerHTML = !faqs.length ? `<tr><td colspan="3" class="empty">FAQ가 없습니다</td></tr>` :
-    faqs.map(f=>`<tr>
+      async function loadFaqs() {
+        const tb = document.getElementById("faq-body");
+        tb.innerHTML = `<tr><td colspan="3" class="empty">불러오는 중...</td></tr>`;
+        try {
+          const res = await apiFetch("/admin/faqs");
+          faqs = res.data || [];
+          renderFaq();
+        } catch (err) {
+          tb.innerHTML = `<tr><td colspan="3" class="empty">${esc(err.message)}</td></tr>`;
+        }
+      }
+      function renderFaq() {
+        const tb = document.getElementById("faq-body");
+        tb.innerHTML = !faqs.length
+          ? `<tr><td colspan="3" class="empty">FAQ가 없습니다</td></tr>`
+          : faqs
+              .map(
+                (f) => `<tr>
       <td class="cell-ellipsis">${esc(f.question)}</td>
       <td class="cell-ellipsis cell-muted">${esc(f.answer)}</td>
       <td><button class="btn btn-sm" onclick="openFaqModal('edit',${f.faqId})">편집</button> <button class="btn btn-sm btn-danger" onclick="confirmDelete('faq',${f.faqId},'이 FAQ 항목을 삭제하시겠습니까?')">삭제</button>
-      </td></tr>`).join('');
-}
-function openFaqModal(mode, id) {
-  faqModalMode = mode; faqModalId = id || null;
-  document.getElementById('faq-modal-title').textContent = mode === 'add' ? 'FAQ 추가' : 'FAQ 편집';
-  if (mode === 'edit') {
-    const f = faqs.find(x => x.faqId === id);
-    if (!f) return;
-    document.getElementById('faq-form-q').value = f.question;
-    document.getElementById('faq-form-a').value = f.answer;
-  } else {
-    document.getElementById('faq-form-q').value = '';
-    document.getElementById('faq-form-a').value = '';
-  }
-  document.getElementById('faq-modal').classList.add('show');
-}
-function closeFaqModal() { document.getElementById('faq-modal').classList.remove('show'); }
-async function submitFaqForm() {
-  const body = {
-    question: document.getElementById('faq-form-q').value.trim(),
-    answer: document.getElementById('faq-form-a').value.trim(),
-  };
-  if (!body.question || !body.answer) { toast('질문과 답변을 입력해주세요', true); return; }
-  try {
-    if (faqModalMode === 'add') { await apiFetch('/admin/faqs', { method: 'POST', body }); toast('FAQ가 추가되었습니다'); }
-    else { await apiFetch(`/admin/faqs/${faqModalId}`, { method: 'PUT', body }); toast('FAQ가 수정되었습니다'); }
-    closeFaqModal();
-    await loadFaqs();
-  } catch (err) { toast(err.message, true); }
-}
-async function deleteFaqConfirmed(id) {
-  try {
-    await apiFetch(`/admin/faqs/${id}`, { method: 'DELETE' });
-    toast('삭제되었습니다', true);
-    await loadFaqs();
-  } catch (err) { toast(err.message, true); }
-}
+      </td></tr>`,
+              )
+              .join("");
+      }
+      function openFaqModal(mode, id) {
+        faqModalMode = mode;
+        faqModalId = id || null;
+        document.getElementById("faq-modal-title").textContent =
+          mode === "add" ? "FAQ 추가" : "FAQ 편집";
+        if (mode === "edit") {
+          const f = faqs.find((x) => x.faqId === id);
+          if (!f) return;
+          document.getElementById("faq-form-q").value = f.question;
+          document.getElementById("faq-form-a").value = f.answer;
+        } else {
+          document.getElementById("faq-form-q").value = "";
+          document.getElementById("faq-form-a").value = "";
+        }
+        document.getElementById("faq-modal").classList.add("show");
+      }
+      function closeFaqModal() {
+        document.getElementById("faq-modal").classList.remove("show");
+      }
+      async function submitFaqForm() {
+        const body = {
+          question: document.getElementById("faq-form-q").value.trim(),
+          answer: document.getElementById("faq-form-a").value.trim(),
+        };
+        if (!body.question || !body.answer) {
+          toast("질문과 답변을 입력해주세요", true);
+          return;
+        }
+        try {
+          if (faqModalMode === "add") {
+            await apiFetch("/admin/faqs", { method: "POST", body });
+            toast("FAQ가 추가되었습니다");
+          } else {
+            await apiFetch(`/admin/faqs/${faqModalId}`, {
+              method: "PUT",
+              body,
+            });
+            toast("FAQ가 수정되었습니다");
+          }
+          closeFaqModal();
+          await loadFaqs();
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+      async function deleteFaqConfirmed(id) {
+        try {
+          await apiFetch(`/admin/faqs/${id}`, { method: "DELETE" });
+          toast("삭제되었습니다", true);
+          await loadFaqs();
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
 
-// ════════════════════════════════════════════════════════════════
-// 게시글 관리 (11-20 ~ 11-23)
-// ════════════════════════════════════════════════════════════════
-let posts = [];
-let postFilter = 'all'; // all | POST | RECRUITMENT
-let postPage = 0;
-const POST_PAGE_SIZE = 20;
-let postHasNext = false;
+      // ════════════════════════════════════════════════════════════════
+      // 게시글 관리 (11-20 ~ 11-23)
+      // ════════════════════════════════════════════════════════════════
+      let posts = [];
+      let postFilter = "all"; // all | POST | RECRUITMENT
+      let postPage = 0;
+      const POST_PAGE_SIZE = 20;
+      let postHasNext = false;
 
-async function loadPostStats() {
-  try {
-    const res = await apiFetch('/admin/community/stats');
-    const s = res.data;
-    document.getElementById('post-total').textContent = s.total;
-    document.getElementById('post-info').textContent = s.postCount;
-    document.getElementById('post-team').textContent = s.recruitmentCount;
-    document.getElementById('post-week').textContent = s.newThisWeek;
-  } catch (err) { toast(err.message, true); }
-}
-async function loadPosts(reset) {
-  if (reset) { postPage = 0; posts = []; }
-  const tb = document.getElementById('post-body');
-  if (reset) tb.innerHTML = `<tr><td colspan="6" class="empty">불러오는 중...</td></tr>`;
-  try {
-    const res = await apiFetch('/admin/community/posts', { params: { type: postFilter === 'all' ? undefined : postFilter, page: postPage, size: POST_PAGE_SIZE } });
-    posts = reset ? res.data.posts : posts.concat(res.data.posts);
-    postHasNext = res.data.hasNext;
-    renderPosts();
-  } catch (err) {
-    tb.innerHTML = `<tr><td colspan="6" class="empty">${esc(err.message)}</td></tr>`;
-  }
-}
-function loadMorePosts() { postPage += 1; loadPosts(false); }
+      async function loadPostStats() {
+        try {
+          const res = await apiFetch("/admin/community/stats");
+          const s = res.data;
+          document.getElementById("post-total").textContent = s.total;
+          document.getElementById("post-info").textContent = s.postCount;
+          document.getElementById("post-team").textContent = s.recruitmentCount;
+          document.getElementById("post-week").textContent = s.newThisWeek;
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+      async function loadPosts(reset) {
+        if (reset) {
+          postPage = 0;
+          posts = [];
+        }
+        const tb = document.getElementById("post-body");
+        if (reset)
+          tb.innerHTML = `<tr><td colspan="6" class="empty">불러오는 중...</td></tr>`;
+        try {
+          const res = await apiFetch("/admin/community/posts", {
+            params: {
+              type: postFilter === "all" ? undefined : postFilter,
+              page: postPage,
+              size: POST_PAGE_SIZE,
+            },
+          });
+          posts = reset ? res.data.posts : posts.concat(res.data.posts);
+          postHasNext = res.data.hasNext;
+          renderPosts();
+        } catch (err) {
+          tb.innerHTML = `<tr><td colspan="6" class="empty">${esc(err.message)}</td></tr>`;
+        }
+      }
+      function loadMorePosts() {
+        postPage += 1;
+        loadPosts(false);
+      }
 
-function renderPosts() {
-  const q = (document.getElementById('post-search').value || '').toLowerCase();
-  const list = posts.filter(p => !q || p.author.toLowerCase().includes(q) || p.title.toLowerCase().includes(q));
-  const tb = document.getElementById('post-body');
-  tb.innerHTML = (!list.length ? `<tr><td colspan="6" class="empty">게시글이 없습니다</td></tr>` :
-    list.map(p=>`<tr>
+      function renderPosts() {
+        const q = (
+          document.getElementById("post-search").value || ""
+        ).toLowerCase();
+        const list = posts.filter(
+          (p) =>
+            !q ||
+            p.author.toLowerCase().includes(q) ||
+            p.title.toLowerCase().includes(q),
+        );
+        const tb = document.getElementById("post-body");
+        tb.innerHTML =
+          (!list.length
+            ? `<tr><td colspan="6" class="empty">게시글이 없습니다</td></tr>`
+            : list
+                .map(
+                  (p) => `<tr>
       <td><span style="font-size:10px;padding:2px 7px;border-radius:99px;font-weight:500;${postTypeStyle[p.type]}">${postTypeLabel[p.type] || esc(p.type)}</span></td>
       <td>${esc(p.author)}</td><td class="cell-ellipsis cell-muted">${esc(p.title)}</td>
       <td class="cell-muted">${formatDateTime(p.createdAt)}</td><td class="cell-muted">${p.viewCount}</td>
       <td><button class="btn btn-sm btn-danger" onclick="confirmDelete('post',${p.targetId},'이 게시글을 삭제하시겠습니까?','${p.type}')">삭제</button></td>
-    </tr>`).join(''))
-    + (postHasNext ? `<tr class="load-more-row"><td colspan="6"><button class="btn btn-sm" onclick="loadMorePosts()">더 보기</button></td></tr>` : '');
-}
-function setPostFilter(f,btn) { postFilter=f; document.querySelectorAll('#sec-community .filter-btn').forEach(b=>b.classList.remove('on')); btn.classList.add('on'); loadPosts(true); }
+    </tr>`,
+                )
+                .join("")) +
+          (postHasNext
+            ? `<tr class="load-more-row"><td colspan="6"><button class="btn btn-sm" onclick="loadMorePosts()">더 보기</button></td></tr>`
+            : "");
+      }
+      function setPostFilter(f, btn) {
+        postFilter = f;
+        document
+          .querySelectorAll("#sec-community .filter-btn")
+          .forEach((b) => b.classList.remove("on"));
+        btn.classList.add("on");
+        loadPosts(true);
+      }
 
-async function deletePostConfirmed(id, type) {
-  try {
-    if (type === 'POST') await apiFetch(`/admin/community/posts/${id}`, { method: 'DELETE' });
-    else await apiFetch(`/admin/community/recruitments/${id}`, { method: 'DELETE' });
-    toast('삭제되었습니다', true);
-    await Promise.all([loadPostStats(), loadPosts(true)]);
-  } catch (err) { toast(err.message, true); }
-}
+      async function deletePostConfirmed(id, type) {
+        try {
+          if (type === "POST")
+            await apiFetch(`/admin/community/posts/${id}`, {
+              method: "DELETE",
+            });
+          else
+            await apiFetch(`/admin/community/recruitments/${id}`, {
+              method: "DELETE",
+            });
+          toast("삭제되었습니다", true);
+          await Promise.all([loadPostStats(), loadPosts(true)]);
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
 
-// ════════════════════════════════════════════════════════════════
-// 모집 설정 (11-24, 11-25) — resultAnnounceAt(서류 결과 발송 일시) 포함
-// ════════════════════════════════════════════════════════════════
-async function loadRecruitSettings() {
-  try {
-    const res = await apiFetch('/admin/recruit/settings');
-    const d = res.data;
-    document.getElementById('recruit-generation').value = d.generation;
-    document.getElementById('recruit-status').value = d.status;
-    document.getElementById('recruit-start').value = d.startDate;
-    document.getElementById('recruit-end').value = d.endDate;
-    document.getElementById('recruit-capacity').value = d.capacity;
-    document.getElementById('recruit-schedule').value = d.schedule;
-    document.getElementById('recruit-result-announce').value = d.resultAnnounceAt ? d.resultAnnounceAt.slice(0,16) : '';
-  } catch (err) { toast(err.message, true); }
-}
-async function saveRecruitSettings() {
-  const resultRaw = document.getElementById('recruit-result-announce').value;
-  const body = {
-    generation: Number(document.getElementById('recruit-generation').value),
-    status: document.getElementById('recruit-status').value,
-    startDate: document.getElementById('recruit-start').value,
-    endDate: document.getElementById('recruit-end').value,
-    resultAnnounceAt: resultRaw ? (resultRaw.length === 16 ? resultRaw + ':00' : resultRaw) : null,
-    capacity: Number(document.getElementById('recruit-capacity').value),
-    schedule: document.getElementById('recruit-schedule').value,
-  };
-  try {
-    await apiFetch('/admin/recruit/settings', { method: 'PUT', body });
-    toast('모집 설정이 저장되었습니다');
-  } catch (err) { toast(err.message, true); }
-}
+      // ════════════════════════════════════════════════════════════════
+      // 모집 설정 (11-24, 11-25) — resultAnnounceAt(서류 결과 발송 일시) 포함
+      // ════════════════════════════════════════════════════════════════
+      async function loadRecruitSettings() {
+        try {
+          const res = await apiFetch("/admin/recruit/settings");
+          const d = res.data;
+          document.getElementById("recruit-generation").value = d.generation;
+          document.getElementById("recruit-status").value = d.status;
+          document.getElementById("recruit-start").value = d.startDate;
+          document.getElementById("recruit-end").value = d.endDate;
+          document.getElementById("recruit-capacity").value = d.capacity;
+          document.getElementById("recruit-schedule").value = d.schedule;
+          document.getElementById("recruit-result-announce").value =
+            d.resultAnnounceAt ? d.resultAnnounceAt.slice(0, 16) : "";
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
+      async function saveRecruitSettings() {
+        const resultRaw = document.getElementById(
+          "recruit-result-announce",
+        ).value;
+        const body = {
+          generation: Number(
+            document.getElementById("recruit-generation").value,
+          ),
+          status: document.getElementById("recruit-status").value,
+          startDate: document.getElementById("recruit-start").value,
+          endDate: document.getElementById("recruit-end").value,
+          resultAnnounceAt: resultRaw
+            ? resultRaw.length === 16
+              ? resultRaw + ":00"
+              : resultRaw
+            : null,
+          capacity: Number(document.getElementById("recruit-capacity").value),
+          schedule: document.getElementById("recruit-schedule").value,
+        };
+        try {
+          await apiFetch("/admin/recruit/settings", { method: "PUT", body });
+          toast("모집 설정이 저장되었습니다");
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
 
-// ════════════════════════════════════════════════════════════════
-// 관리자 설정 (11-26 ~ 11-28)
-// ════════════════════════════════════════════════════════════════
-let admins = [];
-async function loadAdmins() {
-  const tb = document.getElementById('admin-body');
-  tb.innerHTML = `<tr><td colspan="5" class="empty">불러오는 중...</td></tr>`;
-  try {
-    const res = await apiFetch('/admin/accounts');
-    admins = res.data || [];
-    renderAdmins();
-  } catch (err) {
-    tb.innerHTML = `<tr><td colspan="5" class="empty">${esc(err.message)}</td></tr>`;
-  }
-}
-function renderAdmins() {
-  const isSuper = currentAdmin && currentAdmin.role === 'SUPER_ADMIN';
-  const tb = document.getElementById('admin-body');
-  tb.innerHTML = admins.map(a=>`<tr>
+      // ════════════════════════════════════════════════════════════════
+      // 관리자 설정 (11-26 ~ 11-28)
+      // ════════════════════════════════════════════════════════════════
+      let admins = [];
+      async function loadAdmins() {
+        const tb = document.getElementById("admin-body");
+        tb.innerHTML = `<tr><td colspan="5" class="empty">불러오는 중...</td></tr>`;
+        try {
+          const res = await apiFetch("/admin/accounts");
+          admins = res.data || [];
+          renderAdmins();
+        } catch (err) {
+          tb.innerHTML = `<tr><td colspan="5" class="empty">${esc(err.message)}</td></tr>`;
+        }
+      }
+      function renderAdmins() {
+        const isSuper = currentAdmin && currentAdmin.role === "SUPER_ADMIN";
+        const tb = document.getElementById("admin-body");
+        tb.innerHTML = admins
+          .map(
+            (a) => `<tr>
     <td>${esc(a.name)}</td><td class="cell-muted">${esc(a.loginId)}</td>
-    <td><span class="badge ${a.role==='SUPER_ADMIN'?'badge-green':'badge-blue'}">${roleLabel[a.role] || esc(a.role)}</span></td>
-    <td class="cell-muted">${a.lastLoginAt ? formatDateTime(a.lastLoginAt) : '-'}</td>
+    <td><span class="badge ${a.role === "SUPER_ADMIN" ? "badge-green" : "badge-blue"}">${roleLabel[a.role] || esc(a.role)}</span></td>
+    <td class="cell-muted">${a.lastLoginAt ? formatDateTime(a.lastLoginAt) : "-"}</td>
     <td>${isSuper ? `<button class="btn btn-sm btn-danger" onclick="confirmDelete('admin',${a.accountId},'${esc(a.name)} 계정을 삭제하시겠습니까?')">삭제</button>` : `<span class="cell-muted">-</span>`}</td>
-  </tr>`).join('');
-}
-function openAdminModal() {
-  document.getElementById('adm-form-username').value = '';
-  document.getElementById('adm-form-role').value = 'ADMIN';
-  document.getElementById('admin-modal').classList.add('show');
-}
-function closeAdminModal() { document.getElementById('admin-modal').classList.remove('show'); }
-async function submitAdminForm() {
-  const body = {
-    loginId: document.getElementById('adm-form-username').value.trim(),
-    role: document.getElementById('adm-form-role').value,
-  };
-  if (!body.loginId) { toast('아이디를 입력해주세요', true); return; }
-  try {
-    await apiFetch('/admin/accounts', { method: 'POST', body });
-    toast('관리자 권한이 부여되었습니다');
-    closeAdminModal();
-    await loadAdmins();
-  } catch (err) {
-    toast(err.status === 404 ? '가입되지 않은 아이디입니다' : err.message, true);
-  }
-}
-async function deleteAdminConfirmed(id) {
-  try {
-    await apiFetch(`/admin/accounts/${id}`, { method: 'DELETE' });
-    toast('삭제되었습니다', true);
-    await loadAdmins();
-  } catch (err) { toast(err.message, true); }
-}
+  </tr>`,
+          )
+          .join("");
+      }
+      function openAdminModal() {
+        document.getElementById("adm-form-username").value = "";
+        document.getElementById("adm-form-role").value = "ADMIN";
+        document.getElementById("admin-modal").classList.add("show");
+      }
+      function closeAdminModal() {
+        document.getElementById("admin-modal").classList.remove("show");
+      }
+      async function submitAdminForm() {
+        const body = {
+          loginId: document.getElementById("adm-form-username").value.trim(),
+          role: document.getElementById("adm-form-role").value,
+        };
+        if (!body.loginId) {
+          toast("아이디를 입력해주세요", true);
+          return;
+        }
+        try {
+          await apiFetch("/admin/accounts", { method: "POST", body });
+          toast("관리자 권한이 부여되었습니다");
+          closeAdminModal();
+          await loadAdmins();
+        } catch (err) {
+          toast(
+            err.status === 404 ? "가입되지 않은 아이디입니다" : err.message,
+            true,
+          );
+        }
+      }
+      async function deleteAdminConfirmed(id) {
+        try {
+          await apiFetch(`/admin/accounts/${id}`, { method: "DELETE" });
+          toast("삭제되었습니다", true);
+          await loadAdmins();
+        } catch (err) {
+          toast(err.message, true);
+        }
+      }
 
-// ── 삭제 확인 다이얼로그 (멤버/FAQ/게시글/관리자 계정 공용) ──
-let pendingDelete = null;
-function confirmDelete(kind, id, msg, extra) {
-  document.getElementById('dialog-body').textContent = msg;
-  document.getElementById('confirm-dialog').classList.add('show');
-  pendingDelete = { kind, id, extra };
-}
-function closeDialog() { document.getElementById('confirm-dialog').classList.remove('show'); pendingDelete = null; }
-document.getElementById('dialog-confirm').onclick = async function() {
-  if (!pendingDelete) return;
-  const { kind, id, extra } = pendingDelete;
-  closeDialog();
-  if (kind === 'member') await deleteMemberConfirmed(id);
-  else if (kind === 'faq') await deleteFaqConfirmed(id);
-  else if (kind === 'post') await deletePostConfirmed(id, extra);
-  else if (kind === 'admin') await deleteAdminConfirmed(id);
-};
+      // ── 삭제 확인 다이얼로그 (멤버/FAQ/게시글/관리자 계정 공용) ──
+      let pendingDelete = null;
+      function confirmDelete(kind, id, msg, extra) {
+        document.getElementById("dialog-body").textContent = msg;
+        document.getElementById("confirm-dialog").classList.add("show");
+        pendingDelete = { kind, id, extra };
+      }
+      function closeDialog() {
+        document.getElementById("confirm-dialog").classList.remove("show");
+        pendingDelete = null;
+      }
+      document.getElementById("dialog-confirm").onclick = async function () {
+        if (!pendingDelete) return;
+        const { kind, id, extra } = pendingDelete;
+        closeDialog();
+        if (kind === "member") await deleteMemberConfirmed(id);
+        else if (kind === "faq") await deleteFaqConfirmed(id);
+        else if (kind === "post") await deletePostConfirmed(id, extra);
+        else if (kind === "admin") await deleteAdminConfirmed(id);
+      };
 
-// ── Toast ──
-let toastTimer;
-function toast(msg, isDelete) {
-  const el = document.getElementById('toast');
-  const icon = el.querySelector('i');
-  document.getElementById('toast-msg').textContent = msg;
-  if (isDelete) { el.classList.add('error'); icon.className='ti ti-trash'; }
-  else { el.classList.remove('error'); icon.className='ti ti-check'; }
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>el.classList.remove('show'), 2200);
-}
+      // ── Toast ──
+      let toastTimer;
+      function toast(msg, isDelete) {
+        const el = document.getElementById("toast");
+        const icon = el.querySelector("i");
+        document.getElementById("toast-msg").textContent = msg;
+        if (isDelete) {
+          el.classList.add("error");
+          icon.className = "ti ti-trash";
+        } else {
+          el.classList.remove("error");
+          icon.className = "ti ti-check";
+        }
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+      }
 
-// ── 세션 복원: 새로고침해도 로그인 유지 ──
-(async function restoreSession() {
-  const savedUsername = localStorage.getItem(USERNAME_KEY);
-  const savedRole = localStorage.getItem(ROLE_KEY);
-  if (accessToken && savedUsername) {
-    try {
-      await resolveCurrentAdmin(savedUsername, savedRole);
-      document.getElementById('login-screen').style.display = 'none';
-      document.getElementById('admin-screen').style.display = 'block';
-      await sectionLoaders.applicants();
-    } catch (err) {
-      handleUnauthorized();
-    }
-  }
-})();
-</script>
-</body>
+      // ── 세션 복원: 새로고침해도 로그인 유지 ──
+      (async function restoreSession() {
+        const savedUsername = localStorage.getItem(USERNAME_KEY);
+        const savedRole = localStorage.getItem(ROLE_KEY);
+        if (accessToken && savedUsername) {
+          try {
+            await resolveCurrentAdmin(savedUsername, savedRole);
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("admin-screen").style.display = "block";
+            await sectionLoaders.applicants();
+          } catch (err) {
+            handleUnauthorized();
+          }
+        }
+      })();
+    </script>
+  </body>
 </html>
